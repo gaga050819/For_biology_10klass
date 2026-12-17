@@ -1,0 +1,1592 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="supported-color-schemes" content="light dark" />
+  <meta name="theme-color" id="metaThemeColor" content="#0b3b49" />
+  <!-- Підтримка мобільних вебзастосунків iOS / Android -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <!-- Оптимізація для китайських ОС та WebView (HarmonyOS, HyperOS, ColorOS, OriginOS, UC, QQ, WeChat X5) -->
+  <meta name="renderer" content="webkit" />
+  <meta name="force-rendering" content="webkit" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
+  <meta name="format-detection" content="telephone=no, email=no, address=no" />
+  <meta name="x5-orientation" content="portrait" />
+  <meta name="browsermode" content="application" />
+  <title>Вода та раціональне харчування — основа здоров’я</title>
+
+  <!-- Початкове застосування теми до рендеру сторінки -->
+  <script>
+    (function () {
+      var theme = 'light';
+      try {
+        var saved = window.localStorage.getItem('vn_theme_v3');
+        if (saved === 'dark' || saved === 'light') {
+          theme = saved;
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          theme = 'dark';
+        }
+      } catch (e) {}
+      if (theme === 'dark') {
+        document.documentElement.classList.add('dark');
+        var meta = document.getElementById('metaThemeColor');
+        if (meta) meta.setAttribute('content', '#06151c');
+      }
+    })();
+  </script>
+
+  <style>
+    /* ===================================================================== */
+    /* 1. ЗМІННІ ДИЗАЙН-СИСТЕМИ ТА ТЕМИ (СВІТЛА / ТЕМНА)                     */
+    /* ===================================================================== */
+    :root {
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "HarmonyOS Sans", "MiSans", "OPPOSans", "PingFang SC", "Roboto", "Noto Sans", "Segoe UI", Arial, sans-serif;
+
+      --ocean: #0b3b49;
+      --ocean-deep: #062530;
+      --aqua: #0891b2;
+      --aqua-soft: rgba(8, 145, 178, 0.12);
+      --emerald: #15803d;
+      --emerald-soft: rgba(21, 128, 61, 0.12);
+      --honey: #d97706;
+      --honey-soft: rgba(217, 119, 6, 0.13);
+      --coral: #e11d48;
+      --coral-soft: rgba(225, 29, 72, 0.11);
+
+      --bg-main: #f4f9fa;
+      --bg-alt: #eaf3f5;
+      --bg-card: #ffffff;
+      --bg-soft: #eef6f8;
+      --bg-nav: rgba(255, 255, 255, 0.90);
+      --border: rgba(11, 59, 73, 0.11);
+      --border-strong: rgba(8, 145, 178, 0.35);
+
+      --text-main: #0b2630;
+      --text-sec: #44606b;
+      --text-mut: #67818c;
+
+      --shadow-sm: 0 6px 20px -10px rgba(6, 37, 48, 0.12);
+      --shadow-md: 0 16px 36px -14px rgba(6, 37, 48, 0.16);
+      --track-bg: #d9eaee;
+      --plate-rim: #ffffff;
+      --plate-inner: #f4f9fa;
+      --plate-stroke: #d4e4e9;
+
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --safe-left: env(safe-area-inset-left, 0px);
+      --safe-right: env(safe-area-inset-right, 0px);
+      --header-h: 64px;
+    }
+
+    html.dark {
+      --aqua: #38bdf8;
+      --aqua-soft: rgba(56, 189, 248, 0.16);
+      --emerald: #4ade80;
+      --emerald-soft: rgba(74, 222, 128, 0.15);
+      --honey: #fbbf24;
+      --honey-soft: rgba(251, 191, 36, 0.15);
+      --coral: #fb7185;
+      --coral-soft: rgba(251, 113, 133, 0.15);
+
+      --bg-main: #06151c;
+      --bg-alt: #0a1e28;
+      --bg-card: #0e2531;
+      --bg-soft: #13303f;
+      --bg-nav: rgba(6, 21, 28, 0.88);
+      --border: rgba(148, 210, 226, 0.14);
+      --border-strong: rgba(56, 189, 248, 0.42);
+
+      --text-main: #e8f5f8;
+      --text-sec: #9cb6c1;
+      --text-mut: #72909d;
+
+      --shadow-sm: 0 8px 24px -10px rgba(0, 0, 0, 0.52);
+      --shadow-md: 0 18px 42px -12px rgba(0, 0, 0, 0.62);
+      --track-bg: #173746;
+      --plate-rim: #122d3b;
+      --plate-inner: #0b1f29;
+      --plate-stroke: #214658;
+    }
+
+    /* ===================================================================== */
+    /* 2. БАЗОВІ СТИЛІ ТА КРОСБРАУЗЕРНА ОПТИМІЗАЦІЯ                          */
+    /* ===================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+      overscroll-behavior-y: contain;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      line-height: 1.55;
+      overflow-x: hidden;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    button, a, input, select {
+      font-family: inherit;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    h1, h2, h3, h4, p {
+      margin: 0;
+    }
+
+    svg {
+      display: block;
+      flex-shrink: 0;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding-left: calc(16px + var(--safe-left));
+      padding-right: calc(16px + var(--safe-right));
+    }
+
+    @media (min-width: 640px) {
+      .container {
+        padding-left: calc(24px + var(--safe-left));
+        padding-right: calc(24px + var(--safe-right));
+      }
+    }
+
+    .section {
+      padding: 64px 0;
+      scroll-margin-top: calc(var(--header-h) + var(--safe-top) + 12px);
+    }
+
+    @media (min-width: 768px) {
+      .section {
+        padding: 84px 0;
+      }
+    }
+
+    .section-main { background-color: var(--bg-main); }
+    .section-alt { background-color: var(--bg-alt); }
+
+    .card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      box-shadow: var(--shadow-sm);
+      transition: background-color 0.3s ease, border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .card-soft {
+      background-color: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      transition: background-color 0.3s ease, border-color 0.25s ease;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .badge-aqua { background-color: var(--aqua-soft); color: var(--aqua); }
+    .badge-emerald { background-color: var(--emerald-soft); color: var(--emerald); }
+    .badge-honey { background-color: var(--honey-soft); color: var(--honey); }
+    .badge-coral { background-color: var(--coral-soft); color: var(--coral); }
+
+    .section-head {
+      max-width: 700px;
+      margin-bottom: 36px;
+    }
+
+    .section-title {
+      font-size: clamp(1.65rem, 3.6vw, 2.45rem);
+      font-weight: 800;
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      margin-top: 10px;
+      color: var(--text-main);
+    }
+
+    .section-sub {
+      margin-top: 10px;
+      font-size: clamp(0.95rem, 1.8vw, 1.06rem);
+      color: var(--text-sec);
+    }
+
+    /* ===================================================================== */
+    /* 3. ФІКСОВАНА ШАПКА ТА МОБІЛЬНИЙ ДРАВЕР                                */
+    /* ===================================================================== */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 60;
+      padding-top: var(--safe-top);
+      background-color: var(--bg-nav);
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      transition: background-color 0.3s ease;
+    }
+
+    .header-inner {
+      height: var(--header-h);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 44px;
+      font-weight: 800;
+      font-size: clamp(0.92rem, 2.2vw, 1.05rem);
+      letter-spacing: -0.01em;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #062530, #0d5958);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(6, 37, 48, 0.25);
+    }
+
+    .desktop-nav {
+      display: none;
+      align-items: center;
+      gap: 4px;
+    }
+
+    @media (min-width: 1024px) {
+      .desktop-nav { display: flex; }
+    }
+
+    .nav-link {
+      padding: 9px 12px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-sec);
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .nav-link:hover, .nav-link.active {
+      background-color: var(--aqua-soft);
+      color: var(--aqua);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      background-color: var(--bg-soft);
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-main);
+      transition: border-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.95);
+    }
+
+    .burger-btn { display: inline-flex; }
+    @media (min-width: 1024px) {
+      .burger-btn { display: none; }
+    }
+
+    .sun-ico { display: none; }
+    .moon-ico { display: block; }
+    html.dark .sun-ico { display: block; }
+    html.dark .moon-ico { display: none; }
+
+    .progress-track {
+      height: 3px;
+      width: 100%;
+      background-color: var(--track-bg);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #38bdf8, #4ade80, #15803d);
+      transition: width 0.08s linear;
+    }
+
+    /* Мобільний дравер із затемненням */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      background-color: rgba(4, 18, 24, 0.56);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s ease;
+    }
+
+    .drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .mobile-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 80;
+      width: min(84vw, 320px);
+      background-color: var(--bg-card);
+      border-left: 1px solid var(--border);
+      padding: calc(18px + var(--safe-top)) calc(18px + var(--safe-right)) calc(24px + var(--safe-bottom)) 18px;
+      transform: translateX(102%);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: -12px 0 36px rgba(0, 0, 0, 0.28);
+    }
+
+    .mobile-drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 6px;
+    }
+
+    .drawer-link {
+      display: flex;
+      align-items: center;
+      min-height: 46px;
+      padding: 0 14px;
+      border-radius: 14px;
+      font-weight: 600;
+      font-size: 15px;
+      color: var(--text-main);
+    }
+
+    .drawer-link:active, .drawer-link.active {
+      background-color: var(--aqua-soft);
+      color: var(--aqua);
+    }
+
+    /* ===================================================================== */
+    /* 4. HERO-СЕКЦІЯ                                                        */
+    /* ===================================================================== */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      min-height: 100dvh;
+      padding-top: calc(var(--header-h) + var(--safe-top) + 32px);
+      background: linear-gradient(135deg, #052029 0%, #0b3b49 52%, #0e5954 100%);
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    html.dark .hero {
+      background: linear-gradient(135deg, #041117 0%, #082a36 52%, #0a4240 100%);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 36px;
+      align-items: center;
+      padding: 20px 0 40px;
+    }
+
+    @media (min-width: 960px) {
+      .hero-grid {
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 48px;
+        padding: 40px 0 56px;
+      }
+    }
+
+    .glass-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 15px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.10);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #6ee7b7;
+    }
+
+    .hero-title {
+      font-size: clamp(2rem, 5.2vw, 3.6rem);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      margin-top: 18px;
+    }
+
+    .hero-accent {
+      background: linear-gradient(90deg, #38bdf8, #4ade80);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-desc {
+      margin-top: 18px;
+      font-size: clamp(0.98rem, 2vw, 1.15rem);
+      color: rgba(226, 241, 246, 0.9);
+      max-width: 600px;
+    }
+
+    .hero-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .hero-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      font-size: 13px;
+      font-weight: 600;
+      color: #e2f5fa;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 26px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 48px;
+      padding: 0 24px;
+      border-radius: 999px;
+      background: #4ade80;
+      color: #052029;
+      font-weight: 800;
+      font-size: 15px;
+      box-shadow: 0 10px 26px rgba(74, 222, 128, 0.28);
+      transition: transform 0.15s ease, background-color 0.2s ease;
+    }
+
+    .btn-primary:active { transform: scale(0.97); }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 48px;
+      padding: 0 22px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.11);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .hero-emblem-wrap {
+      display: flex;
+      justify-content: center;
+    }
+
+    .hero-emblem {
+      width: min(74vw, 310px);
+      height: min(74vw, 310px);
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      padding: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.35);
+      animation: floatY 5.5s ease-in-out infinite;
+    }
+
+    @keyframes floatY {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-9px); }
+    }
+
+    .hero-wave {
+      width: 100%;
+      height: clamp(32px, 5vw, 68px);
+      color: var(--bg-main);
+    }
+
+    /* ===================================================================== */
+    /* 5. СІТКИ ТА КОМПОНЕНТИ РОЗДІЛІВ                                       */
+    /* ===================================================================== */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    @media (min-width: 720px) {
+      .grid-2 { grid-template-columns: repeat(2, 1fr); gap: 24px; }
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    @media (min-width: 680px) {
+      .grid-3 { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (min-width: 1024px) {
+      .grid-3 { grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    }
+
+    .grid-water {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    @media (min-width: 960px) {
+      .grid-water { grid-template-columns: 5fr 7fr; gap: 28px; align-items: start; }
+    }
+
+    .pad-card { padding: 24px; }
+    @media (min-width: 640px) { .pad-card { padding: 30px; } }
+
+    .ico-box {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .dark-banner {
+      margin-top: 24px;
+      border-radius: 24px;
+      padding: 24px;
+      background: linear-gradient(135deg, #062530, #0b3b49 60%, #0d5954);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      box-shadow: var(--shadow-md);
+    }
+
+    /* Кільцеві індикатори вмісту води */
+    .gauges-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .gauge-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 14px 10px;
+      border-radius: 18px;
+      border: 2px solid transparent;
+      background-color: var(--bg-soft);
+      transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .gauge-btn.active {
+      border-color: var(--aqua);
+      background-color: var(--aqua-soft);
+    }
+
+    .gauge-wrap {
+      position: relative;
+      width: 92px;
+      height: 92px;
+    }
+
+    .gauge-ring {
+      transform: rotate(-90deg);
+      transform-origin: 50% 50%;
+      transition: stroke-dashoffset 1s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .gauge-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 16px;
+      color: var(--text-main);
+    }
+
+    /* Акордеони функцій води */
+    .acc-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .acc-item {
+      overflow: hidden;
+    }
+
+    .acc-trigger {
+      width: 100%;
+      min-height: 76px;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      text-align: left;
+    }
+
+    .acc-chevron {
+      transition: transform 0.25s ease;
+      color: var(--text-mut);
+    }
+
+    .acc-item.open .acc-chevron {
+      transform: rotate(180deg);
+    }
+
+    .acc-body {
+      display: none;
+      padding: 0 20px 18px;
+    }
+
+    .acc-item.open .acc-body {
+      display: block;
+    }
+
+    /* Кастомний сенсорний повзунок (iOS / Android / HarmonyOS / Desktop) */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 36px;
+      background: transparent;
+      margin: 4px 0;
+    }
+
+    input[type="range"]::-webkit-slider-runnable-track {
+      height: 10px;
+      border-radius: 999px;
+      background: var(--track-bg);
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--aqua);
+      border: 3px solid var(--bg-card);
+      box-shadow: 0 3px 10px rgba(8, 145, 178, 0.45);
+      margin-top: -9px;
+    }
+
+    input[type="range"]::-moz-range-track {
+      height: 10px;
+      border-radius: 999px;
+      background: var(--track-bg);
+    }
+
+    input[type="range"]::-moz-range-thumb {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--aqua);
+      border: 3px solid var(--bg-card);
+      box-shadow: 0 3px 10px rgba(8, 145, 178, 0.45);
+    }
+
+    /* Прогрес-бари метрик */
+    .bar-track {
+      height: 10px;
+      border-radius: 999px;
+      background-color: var(--track-bg);
+      overflow: hidden;
+      margin-top: 8px;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.3s ease, background-color 0.3s ease;
+    }
+
+    /* ===================================================================== */
+    /* 6. КАЛЬКУЛЯТОР ВОДИ, ПЛЯШКА ТА АНАЛІЗАТОР НАПОЇВ                      */
+    /* ===================================================================== */
+    .calc-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    @media (min-width: 900px) {
+      .calc-grid { grid-template-columns: 1.15fr 0.7fr 1fr; }
+    }
+
+    .seg-group {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      padding: 5px;
+      border-radius: 16px;
+      background-color: var(--bg-soft);
+      border: 1px solid var(--border);
+    }
+
+    .seg-btn {
+      min-height: 44px;
+      padding: 6px 8px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-sec);
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .seg-btn.active {
+      background-color: var(--bg-card);
+      color: var(--text-main);
+      font-weight: 700;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .water-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .action-pill {
+      min-height: 44px;
+      padding: 0 16px;
+      border-radius: 14px;
+      font-size: 13px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.15s ease, opacity 0.2s ease;
+    }
+
+    .action-pill:active { transform: scale(0.96); }
+
+    .bottle-wrap {
+      position: relative;
+      width: 150px;
+      height: 215px;
+      margin: 0 auto;
+    }
+
+    @keyframes waveMove {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .wave-path { animation: waveMove 4.2s linear infinite; }
+
+    @keyframes bubbleRise {
+      0% { transform: translateY(0); opacity: 0.75; }
+      100% { transform: translateY(-42px); opacity: 0; }
+    }
+
+    .bubble-1 { animation: bubbleRise 2.8s ease-in infinite; }
+    .bubble-2 { animation: bubbleRise 3.4s ease-in infinite 0.9s; }
+    .bubble-3 { animation: bubbleRise 2.5s ease-in infinite 1.6s; }
+
+    .schedule-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .schedule-item {
+      padding: 10px 12px;
+      border-radius: 14px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      font-size: 12px;
+    }
+
+    /* Горизонтальний скрол-контейнер для табів (напої та таймлайн) */
+    .scroll-tabs {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      -webkit-overflow-scrolling: touch;
+      scroll-snap-type: x proximity;
+      scrollbar-width: none;
+    }
+
+    .scroll-tabs::-webkit-scrollbar { display: none; }
+
+    .drink-tab {
+      flex: 0 0 auto;
+      scroll-snap-align: start;
+      min-height: 46px;
+      padding: 8px 14px;
+      border-radius: 15px;
+      background-color: var(--bg-soft);
+      border: 2px solid transparent;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .drink-tab.active {
+      border-color: var(--aqua);
+      background-color: var(--aqua-soft);
+      color: var(--aqua);
+    }
+
+    .sugar-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+      min-height: 24px;
+      align-items: center;
+    }
+
+    /* Темна панель 3 золотих правил */
+    .golden-bar {
+      margin-top: 24px;
+      border-radius: 24px;
+      padding: 24px;
+      background: linear-gradient(135deg, #062530, #0b3b49);
+      color: #ffffff;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    @media (min-width: 768px) {
+      .golden-bar { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    /* ===================================================================== */
+    /* 7. НУТРІЄНТИ, ПЕРЕКУСИ, ТАРІЛКА ТА ТАЙМЛАЙН                           */
+    /* ===================================================================== */
+    .chip-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .food-chip {
+      min-height: 38px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background-color: var(--bg-soft);
+      border: 1.5px solid var(--border);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-main);
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .food-chip.active {
+      border-color: var(--aqua);
+      background-color: var(--aqua-soft);
+      color: var(--aqua);
+    }
+
+    .plate-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    @media (min-width: 960px) {
+      .plate-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    .plate-sector {
+      cursor: pointer;
+      transform-origin: 195px 205px;
+      transition: transform 0.25s ease, filter 0.25s ease;
+    }
+
+    .plate-sector:hover, .plate-sector.active {
+      transform: scale(1.025);
+      filter: brightness(1.06);
+    }
+
+    .plate-info-card {
+      padding: 18px 20px;
+      border-radius: 20px;
+      border: 2px solid transparent;
+      background-color: var(--bg-card);
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .plate-info-card.active {
+      border-color: var(--aqua);
+    }
+
+    .builder-opt {
+      min-height: 40px;
+      padding: 6px 13px;
+      border-radius: 12px;
+      background-color: var(--bg-soft);
+      border: 1.5px solid var(--border);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .builder-opt.active {
+      background-color: var(--aqua);
+      border-color: var(--aqua);
+      color: #ffffff;
+    }
+
+    /* Таймлайн дня */
+    .time-tab {
+      flex: 0 0 auto;
+      scroll-snap-align: start;
+      min-height: 56px;
+      padding: 8px 16px;
+      border-radius: 16px;
+      background-color: var(--bg-soft);
+      border: 2px solid transparent;
+      text-align: left;
+      min-width: 126px;
+    }
+
+    .time-tab.active {
+      background-color: var(--aqua-soft);
+      border-color: var(--aqua);
+    }
+
+    /* Фінал */
+    .summary-section {
+      background: linear-gradient(135deg, #052029 0%, #0b3b49 55%, #0d5954 100%);
+      color: #ffffff;
+      padding: 72px 0 calc(56px + var(--safe-bottom));
+    }
+
+    html.dark .summary-section {
+      background: linear-gradient(135deg, #041016 0%, #072631 55%, #0a3c3c 100%);
+    }
+
+    .summary-glass {
+      background: rgba(255, 255, 255, 0.08);
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 24px;
+      padding: 24px;
+    }
+
+    /* Анімація появи при прокрутці */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Повага до налаштування зменшення руху */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===================================================================== -->
+  <!-- ФІКСОВАНА ШАПКА                                                       -->
+  <!-- ===================================================================== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#hero" class="brand" aria-label="На початок сторінки">
+        <span class="brand-icon">
+          <svg width="22" height="22" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="lgDrop" x1="6" y1="4" x2="22" y2="27" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#38bdf8"/>
+                <stop offset="1" stop-color="#0284c7"/>
+              </linearGradient>
+              <linearGradient id="lgLeaf" x1="17" y1="11" x2="27" y2="25" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#4ade80"/>
+                <stop offset="1" stop-color="#15803d"/>
+              </linearGradient>
+            </defs>
+            <path d="M14 4C14 4 6 13.2 6 19C6 23.42 9.58 27 14 27C18.42 27 22 23.42 22 19C22 13.2 14 4 14 4Z" fill="url(#lgDrop)"/>
+            <path d="M17 25C17 18.5 21 13 27 11C26.5 18 23.2 24.5 17 25Z" fill="url(#lgLeaf)"/>
+          </svg>
+        </span>
+        <span>Вода та Харчування</span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Основна навігація">
+        <a href="#intro" class="nav-link">Вступ</a>
+        <a href="#water" class="nav-link">Вода</a>
+        <a href="#hydration" class="nav-link">Питний режим</a>
+        <a href="#nutrients" class="nav-link">Баланс</a>
+        <a href="#plate" class="nav-link">Тарілка</a>
+        <a href="#rules" class="nav-link">Правила</a>
+        <a href="#summary" class="nav-link">Підсумок</a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="themeToggle" type="button" class="icon-btn" aria-label="Перемкнути світлу або темну тему">
+          <svg class="sun-ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="2">
+            <circle cx="12" cy="12" r="4.5" fill="#fbbf24" fill-opacity="0.25"/>
+            <path stroke-linecap="round" d="M12 2.5v2M12 19.5v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2.5 12h2M19.5 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+          </svg>
+          <svg class="moon-ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0891b2" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" fill="#0891b2" fill-opacity="0.18" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
+          </svg>
+        </button>
+
+        <button id="burgerBtn" type="button" class="icon-btn burger-btn" aria-label="Відкрити меню навігації" aria-expanded="false">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div class="progress-track">
+      <div id="readingProgress" class="progress-fill"></div>
+    </div>
+  </header>
+
+  <!-- Мобільний дравер -->
+  <div id="drawerBackdrop" class="drawer-backdrop" aria-hidden="true"></div>
+  <aside id="mobileDrawer" class="mobile-drawer" aria-label="Мобільне меню">
+    <div class="drawer-head">
+      <span style="font-weight:800;font-size:15px;">Навігація</span>
+      <button id="closeDrawerBtn" type="button" class="icon-btn" aria-label="Закрити меню">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <path stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/>
+        </svg>
+      </button>
+    </div>
+    <a href="#intro" class="drawer-link">Вступ</a>
+    <a href="#water" class="drawer-link">Вода та функції</a>
+    <a href="#hydration" class="drawer-link">Питний режим</a>
+    <a href="#nutrients" class="drawer-link">Баланс нутрієнтів</a>
+    <a href="#plate" class="drawer-link">Здорова тарілка</a>
+    <a href="#rules" class="drawer-link">Правила і ритм дня</a>
+    <a href="#summary" class="drawer-link">Підсумок</a>
+  </aside>
+
+  <main>
+    <!-- =================================================================== -->
+    <!-- HERO                                                                -->
+    <!-- =================================================================== -->
+    <section id="hero" class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="glass-pill">
+            <svg width="10" height="10" viewBox="0 0 10 10"><circle cx="5" cy="5" r="4" fill="#4ade80"/></svg>
+            Навчальний інтерактивний проєкт
+          </span>
+          <h1 class="hero-title">
+            Вода та раціональне <span class="hero-accent">харчування</span>
+          </h1>
+          <p class="hero-desc">
+            Основа здоров’я, щоденної енергії та високої працездатності. Досліджуй функції води, розраховуй власний питний режим, порівнюй напої та збирай збалансовану тарілку.
+          </p>
+          <div class="hero-chips">
+            <span class="hero-chip">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="#38bdf8"><path d="M12 2.7l5.66 5.66a8 8 0 11-11.32 0z"/></svg>
+              Водний баланс
+            </span>
+            <span class="hero-chip">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="#4ade80"><path d="M5 19C5 11 10 5 19 4c-.5 9-6 15-14 15z"/></svg>
+              Збалансований раціон
+            </span>
+          </div>
+          <div class="hero-actions">
+            <a href="#intro" class="btn-primary">
+              Перейти до огляду
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14m0 0l-6-6m6 6l6-6"/>
+              </svg>
+            </a>
+            <a href="#hydration" class="btn-ghost">Калькулятор води</a>
+          </div>
+        </div>
+
+        <div class="hero-emblem-wrap">
+          <div class="hero-emblem">
+            <svg width="100%" height="100%" viewBox="0 0 240 240" fill="none" aria-label="Крапля води та ботанічний листок">
+              <defs>
+                <linearGradient id="hDrop" x1="60" y1="40" x2="145" y2="190" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#7dd3fc"/>
+                  <stop offset="0.55" stop-color="#0ea5e9"/>
+                  <stop offset="1" stop-color="#0369a1"/>
+                </linearGradient>
+                <linearGradient id="hLeaf" x1="114" y1="68" x2="195" y2="185" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#86efac"/>
+                  <stop offset="0.55" stop-color="#22c55e"/>
+                  <stop offset="1" stop-color="#15803d"/>
+                </linearGradient>
+              </defs>
+              <circle cx="120" cy="120" r="108" stroke="#e0f2fe" stroke-opacity="0.25" stroke-width="1.5"/>
+              <ellipse cx="120" cy="198" rx="64" ry="9" fill="#38bdf8" fill-opacity="0.22"/>
+              <path d="M100 40C100 40 50 102 50 140C50 167.6 72.4 190 100 190C127.6 190 150 167.6 150 140C150 102 100 40 100 40Z" fill="url(#hDrop)" stroke="#e0f2fe" stroke-width="3"/>
+              <path d="M74 126C68 139 70 155 78 166" stroke="#ffffff" stroke-opacity="0.85" stroke-width="5" stroke-linecap="round"/>
+              <path d="M114 184C114 132 142 88 192 70C187 125 162 178 114 184Z" fill="url(#hLeaf)" stroke="#dcfce7" stroke-width="3" stroke-linejoin="round"/>
+              <path d="M116 182L174 96" stroke="#dcfce7" stroke-width="3" stroke-linecap="round"/>
+              <path d="M137 150L135 128M151 131L168 134" stroke="#dcfce7" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <svg class="hero-wave" preserveAspectRatio="none" viewBox="0 0 1440 74" fill="currentColor" aria-hidden="true">
+        <path d="M0,32 C320,82 640,2 960,38 C1200,62 1360,44 1440,28 L1440,74 L0,74 Z"/>
+      </svg>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- РОЗДІЛ 1: ВСТУП                                                     -->
+    <!-- =================================================================== -->
+    <section id="intro" class="section section-main">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="badge badge-aqua">Вступ</span>
+          <h2 class="section-title">Чому вода і харчування — основа здоров’я</h2>
+        </div>
+
+        <div class="grid-2">
+          <article class="card pad-card reveal">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:18px;">
+              <div class="ico-box" style="background:var(--emerald-soft);">
+                <svg width="34" height="34" viewBox="0 0 40 40" fill="none">
+                  <defs>
+                    <linearGradient id="inLeaf" x1="8" y1="8" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+                      <stop stop-color="#4ade80"/><stop offset="1" stop-color="#15803d"/>
+                    </linearGradient>
+                  </defs>
+                  <path d="M9 31C9 18 17 9 31 7C30 21 22 30 9 31Z" fill="url(#inLeaf)"/>
+                  <path d="M11 29L25 14" stroke="#dcfce7" stroke-width="2.4" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <span class="badge badge-emerald">Енергія та ріст</span>
+            </div>
+            <h3 style="font-size:1.35rem;font-weight:800;">Раціональна їжа</h3>
+            <p style="color:var(--emerald);font-weight:700;font-size:14px;margin:4px 0 10px;">Енергія та «будівельний матеріал»</p>
+            <p style="color:var(--text-sec);font-size:15px;">
+              Забезпечує клітини поживними речовинами для росту, відновлення тканин, підтримки імунітету та стабільної розумової й фізичної активності.
+            </p>
+          </article>
+
+          <article class="card pad-card reveal">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:18px;">
+              <div class="ico-box" style="background:var(--aqua-soft);">
+                <svg width="34" height="34" viewBox="0 0 40 40" fill="none">
+                  <defs>
+                    <linearGradient id="inDrop" x1="10" y1="5" x2="30" y2="35" gradientUnits="userSpaceOnUse">
+                      <stop stop-color="#38bdf8"/><stop offset="1" stop-color="#0284c7"/>
+                    </linearGradient>
+                  </defs>
+                  <path d="M20 5C20 5 10 17 10 24.5C10 30.02 14.48 34.5 20 34.5C25.52 34.5 30 30.02 30 24.5C30 17 20 5 20 5Z" fill="url(#inDrop)"/>
+                  <path d="M15 22C14 25 14.5 28 16.5 29.8" stroke="#e0f2fe" stroke-width="2.4" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <span class="badge badge-aqua">60–70 % тіла</span>
+            </div>
+            <h3 style="font-size:1.35rem;font-weight:800;">Чиста вода</h3>
+            <p style="color:var(--aqua);font-weight:700;font-size:14px;margin:4px 0 10px;">Середовище для всіх процесів життя</p>
+            <p style="color:var(--text-sec);font-size:15px;">
+              Створює внутрішнє середовище, у якому відбуваються всі життєво важливі хімічні реакції, засвоєння поживних елементів та оновлення клітин.
+            </p>
+          </article>
+        </div>
+
+        <div class="dark-banner reveal">
+          <div class="ico-box" style="background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.18);flex-shrink:0;">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="#38bdf8"><path d="M12 2.7l5.66 5.66a8 8 0 11-11.32 0z"/></svg>
+          </div>
+          <p style="font-size:clamp(1rem,2.2vw,1.25rem);font-weight:800;line-height:1.35;">
+            Без їжі людина може прожити кілька тижнів, а без води — лише кілька днів.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- РОЗДІЛ 2: ЗНАЧЕННЯ ВОДИ + СИМУЛЯТОР                                 -->
+    <!-- =================================================================== -->
+    <section id="water" class="section section-alt">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="badge badge-aqua">Значення води</span>
+          <h2 class="section-title">Чотири ключові функції води в організмі</h2>
+        </div>
+
+        <div class="grid-water">
+          <!-- 2x2 кільцеві індикатори -->
+          <div class="card pad-card reveal">
+            <h3 style="font-size:1.2rem;font-weight:800;">Вміст води в організмі</h3>
+            <p style="color:var(--text-sec);font-size:14px;margin-top:4px;">Натисни на індикатор, щоб прочитати факт</p>
+
+            <div class="gauges-grid" id="gaugesGrid">
+              <button type="button" class="gauge-btn active" data-organ="blood">
+                <div class="gauge-wrap">
+                  <svg width="92" height="92" viewBox="0 0 100 100">
+                    <defs><linearGradient id="ggBlood" x1="0" y1="0" x2="100" y2="100"><stop stop-color="#38bdf8"/><stop offset="1" stop-color="#0369a1"/></linearGradient></defs>
+                    <circle cx="50" cy="50" r="40" fill="none" stroke="var(--track-bg)" stroke-width="9"/>
+                    <circle class="gauge-ring" cx="50" cy="50" r="40" fill="none" stroke="url(#ggBlood)" stroke-width="9" stroke-linecap="round" stroke-dasharray="251.2" stroke-dashoffset="42.7"/>
+                  </svg>
+                  <div class="gauge-center">~83%</div>
+                </div>
+                <span style="font-weight:700;font-size:14px;margin-top:6px;">Кров</span>
+              </button>
+
+              <button type="button" class="gauge-btn" data-organ="brain">
+                <div class="gauge-wrap">
+                  <svg width="92" height="92" viewBox="0 0 100 100">
+                    <defs><linearGradient id="ggBrain" x1="0" y1="0" x2="100" y2="100"><stop stop-color="#60a5fa"/><stop offset="1" stop-color="#0284c7"/></linearGradient></defs>
+                    <circle cx="50" cy="50" r="40" fill="none" stroke="var(--track-bg)" stroke-width="9"/>
+                    <circle class="gauge-ring" cx="50" cy="50" r="40" fill="none" stroke="url(#ggBrain)" stroke-width="9" stroke-linecap="round" stroke-dasharray="251.2" stroke-dashoffset="62.8"/>
+                  </svg>
+                  <div class="gauge-center">~75%</div>
+                </div>
+                <span style="font-weight:700;font-size:14px;margin-top:6px;">Мозок</span>
+              </button>
+
+              <button type="button" class="gauge-btn" data-organ="muscles">
+                <div class="gauge-wrap">
+                  <svg width="92" height="92" viewBox="0 0 100 100">
+                    <defs><linearGradient id="ggMusc" x1="0" y1="0" x2="100" y2="100"><stop stop-color="#2dd4bf"/><stop offset="1" stop-color="#0891b2"/></linearGradient></defs>
+                    <circle cx="50" cy="50" r="40" fill="none" stroke="var(--track-bg)" stroke-width="9"/>
+                    <circle class="gauge-ring" cx="50" cy="50" r="40" fill="none" stroke="url(#ggMusc)" stroke-width="9" stroke-linecap="round" stroke-dasharray="251.2" stroke-dashoffset="62.8"/>
+                  </svg>
+                  <div class="gauge-center">~75%</div>
+                </div>
+                <span style="font-weight:700;font-size:14px;margin-top:6px;">М’язи</span>
+              </button>
+
+              <button type="button" class="gauge-btn" data-organ="body">
+                <div class="gauge-wrap">
+                  <svg width="92" height="92" viewBox="0 0 100 100">
+                    <defs><linearGradient id="ggBody" x1="0" y1="0" x2="100" y2="100"><stop stop-color="#4ade80"/><stop offset="1" stop-color="#15803d"/></linearGradient></defs>
+                    <circle cx="50" cy="50" r="40" fill="none" stroke="var(--track-bg)" stroke-width="9"/>
+                    <circle class="gauge-ring" cx="50" cy="50" r="40" fill="none" stroke="url(#ggBody)" stroke-width="9" stroke-linecap="round" stroke-dasharray="251.2" stroke-dashoffset="87.9"/>
+                  </svg>
+                  <div class="gauge-center">~65%</div>
+                </div>
+                <span style="font-weight:700;font-size:14px;margin-top:6px;">Загалом у тілі</span>
+              </button>
+            </div>
+
+            <div id="organFactBox" class="card-soft" style="padding:14px 16px;margin-top:16px;font-size:14px;color:var(--text-main);">
+              <strong style="color:var(--aqua);">Кров (~83%):</strong> вода підтримує нормальну плинність крові, завдяки чому кисень і поживні елементи швидко потрапляють до всіх органів.
+            </div>
+          </div>
+
+          <!-- 4 акордеони функцій води -->
+          <div class="acc-list reveal">
+            <div class="card acc-item open">
+              <button type="button" class="acc-trigger">
+                <div style="display:flex;align-items:center;gap:14px;">
+                  <div class="ico-box" style="width:46px;height:46px;border-radius:14px;background:var(--aqua-soft);color:var(--aqua);">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h5M20 20v-5h-5M5 9a8 8 0 0114-2M19 15a8 8 0 01-14 2"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <h3 style="font-size:1.05rem;font-weight:800;">Транспортування речовин</h3>
+                    <p style="font-size:13.5px;color:var(--text-sec);">Розносить кисень і поживні елементи до всіх клітин.</p>
+                  </div>
+                </div>
+                <svg class="acc-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></svg>
+              </button>
+              <div class="acc-body">
+                <div class="card-soft" style="padding:12px 14px;font-size:14px;color:var(--text-sec);">
+                  <strong style="color:var(--aqua);">Порада:</strong> склянка води кімнатної температури за 15–20 хв до сніданку м’яко запускає кровообіг і травлення.
+                </div>
+              </div>
+            </div>
+
+            <div class="card acc-item">
+              <button type="button" class="acc-trigger">
+                <div style="display:flex;align-items:center;gap:14px;">
+                  <div class="ico-box" style="width:46px;height:46px;border-radius:14px;background:var(--honey-soft);color:var(--honey);">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v10.55A4 4 0 1014 17V3h-2z"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <h3 style="font-size:1.05rem;font-weight:800;">Терморегуляція</h3>
+                    <p style="font-size:13.5px;color:var(--text-sec);">Підтримує стабільну температуру тіла у спеку та під час спорту.</p>
+                  </div>
+                </div>
+                <svg class="acc-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></svg>
+              </button>
+              <div class="acc-body">
+                <div class="card-soft" style="padding:12px 14px;font-size:14px;color:var(--text-sec);">
+                  <strong style="color:var(--honey);">Порада:</strong> під час тренувань робіть 2–3 невеликі ковтки води кожні 15–20 хвилин.
+                </div>
+              </div>
+            </div>
+
+            <div class="card acc-item">
+              <button type="button" class="acc-trigger">
+                <div style="display:flex;align-items:center;gap:14px;">
+                  <div class="ico-box" style="width:46px;height:46px;border-radius:14px;background:var(--emerald-soft);color:var(--emerald);">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l2.2 6.2L20 12l-5.8 2.8L12 21l-2.2-6.2L4 12l5.8-2.8L12 3z"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <h3 style="font-size:1.05rem;font-weight:800;">Очищення організму</h3>
+                    <p style="font-size:13.5px;color:var(--text-sec);">Виводить продукти обміну речовин через нирки та шкіру.</p>
+                  </div>
+                </div>
+                <svg class="acc-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></svg>
+              </button>
+              <div class="acc-body">
+                <div class="card-soft" style="padding:12px 14px;font-size:14px;color:var(--text-sec);">
+                  <strong style="color:var(--emerald);">Порада:</strong> достатній питний режим зменшує навантаження на нирки й підтримує тонус шкіри.
+                </div>
+              </div>
+            </div>
+
+            <div class="card acc-item">
+              <button type="button" class="acc-trigger">
+                <div style="display:flex;align-items:center;gap:14px;">
+                  <div class="ico-box" style="width:46px;height:46px;border-radius:14px;background:var(--aqua-soft);color:var(--aqua);">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <h3 style="font-size:1.05rem;font-weight:800;">Підтримка мозку та суглобів</h3>
+                    <p style="font-size:13.5px;color:var(--text-sec);">Навіть легке зневоднення знижує увагу та викликає втому.</p>
+                  </div>
+                </div>
+                <svg class="acc-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></svg>
+              </button>
+              <div class="acc-body">
+                <div class="card-soft" style="padding:12px 14px;font-size:14px;color:var(--text-sec);">
+                  <strong style="color:var(--aqua);">Порада:</strong> при появі сонливості чи головного болю під час навчання спершу випийте склянку чистої води.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Симулятор: Шкала впливу водного балансу (0%–5%) -->
+        <div class="card pad-card reveal" style="margin-top:26px;">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px;">
+            <div>
+              <span class="badge badge-aqua">Інтерактивний симулятор</span>
+              <h3 style="font-size:1.3rem;font-weight:800;margin-top:8px;">Шкала впливу водного балансу</h3>
+              <p style="font-size:14px;color:var(--text-sec);margin-top:4px;">Пересувай повзунок, щоб побачити вплив втрати рідини (0%–5%)</p>
+            </div>
+            <span id="dehydrBadge" class="badge badge-emerald">Оптимальний баланс (0%)</span>
+          </div>
+
+          <div class="grid-2" style="align-items:center;">
+            <div>
+              <input id="dehydrSlider" type="range" min="0" max="5" step="1" value="0" aria-label="Рівень втрати рідини у відсотках" />
+              <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:var(--text-mut);">
+                <span>0%</span><span>-1%</span><span>-2%</span><span>-3%</span><span>-4%</span><span>-5%</span>
+              </div>
+              <div id="dehydrDesc" class="card-soft" style="padding:14px 16px;margin-top:14px;font-size:14px;color:var(--text-main);">
+                Організм повністю забезпечений водою: висока концентрація, стабільна температура тіла та бадьорість.
+              </div>
+            </div>
+
+            <div class="grid-2" style="gap:12px;">
+              <div class="card-soft" style="padding:14px;">
+                <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;">
+                  <span style="color:var(--text-sec);">КОНЦЕНТРАЦІЯ</span>
+                  <span id="valFocus">100%</span>
+                </div>
+                <div class="bar-track"><div id="barFocus" class="bar-fill" style="width:100%;background:var(--emerald);"></div></div>
+              </div>
+              <div class="card-soft" style="padding:14px;">
+                <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;">
+                  <span style="color:var(--text-sec);">ЕНЕРГІЯ</span>
+                  <span id="valEnergy">100%</span>
+                </div>
+                <div class="bar-track"><div id="barEnergy" class="bar-fill" style="width:100%;background:var(--emerald);"></div></div>
+              </div>
+              <div class="card-soft" style="padding:14px;">
+                <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;">
+                  <span style="color:var(--text-sec);">ТЕРМОРЕГУЛЯЦІЯ</span>
+                  <span id="valThermo">100%</span>
+                </div>
+                <div class="bar-track"><div id="barThermo" class="bar-fill" style="width:100%;background:var(--emerald);"></div></div>
+              </div>
+              <div class="card-soft" style="padding:14px;">
+                <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;">
+                  <span style="color:var(--text-sec);">САМОПОЧУТТЯ</span>
+                  <span id="valMood">Відмінне</span>
+                </div>
+                <div class="bar-track"><div id="barMood" class="bar-fill" style="width:100%;background:var(--emerald);"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- РОЗДІЛ 3: ПИТНИЙ РЕЖИМ, КАЛЬКУЛЯТОР ТА АНАЛІЗАТОР НАПОЇВ            -->
+    <!-- =================================================================== -->
+    <section id="hydration" class="section section-main">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="badge badge-aqua">Питний режим</span>
+          <h2 class="section-title">Як правильно підтримувати водний баланс</h2>
+        </div>
+
+        <!-- Калькулятор і трекер водного балансу -->
+        <div class="card pad-card reveal">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px;">
+            <div>
+              <span class="badge badge-aqua">Калькулятор і трекер</span>
+              <h3 style="font-size:1.35rem;font-weight:800;margin-top:8px;">Мій водний баланс</h3>
+            </div>
+            <div class="water-actions" style="margin-top:0;">
+              <button type="button" id="btnAdd250" class="action-pill" style="background:var(--aqua);color:#fff;">+250 мл</button>
+              <button type="button" id="btnAdd500" class="action-pill" style="background:var(--emerald);color:#fff;">+500 мл</button>
+              <button type="button" id="btnSub250" class="action-pill card-soft" style="color:var(--text-main);">-250 мл</button>
+              <button type="button" id="btnResetWater" class="action-pill card-soft" style="color:var(--text-sec);">Скинути</button>
+            </div>
+          </div>
+
+          <div class="calc-grid">
+            <!-- Параметри -->
+            <div style="display:flex;flex-direction:column;gap:18px;">
+              <div>
+                <div style="display:flex;justify-content:space-between;align-items:baseline;">
+                  <label for="weightSlider" style="font-weight:700;font-size:14px;">Вага тіла</label>
+                  <span style="font-size:1.4rem;font-weight:800;color:var(--aqua);"><span id="weightVal">65</span> кг</span>
+                </div>
+                <input id="weightSlider" type="range" min="30" max="120" step="1" value="65" />
+                <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--text-mut);">
+                  <span>30 кг</span><span>75 кг</span><span>120 кг</span>
+                </div>
+              </div>
+
+              <div>
+                <span style="display:block;font-weight:700;font-size:14px;margin-bottom:8px;">Умови дня</span>
+                <div class="seg-group" id="condGroup">
+                  <button type="button" class="seg-btn active" data-ml="30">Звичайний</button>
+                  <button type="button" class="seg-btn" data-ml="35">Спека</button>
+                  <button type="button" class="seg-btn" data-ml="40">Спорт</button>
+                </div>
+              </div>
+
+              <div class="card-soft" style="padding:14px 16px;">
+                <div style="
