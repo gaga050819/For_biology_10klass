@@ -1,0 +1,1999 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="supported-color-schemes" content="light dark" />
+  <meta name="theme-color" id="metaThemeColor" content="#0b3b49" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="renderer" content="webkit" />
+  <meta name="force-rendering" content="webkit" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
+  <meta name="format-detection" content="telephone=no, email=no, address=no" />
+  <meta name="x5-orientation" content="portrait" />
+  <meta name="x5-page-mode" content="app" />
+  <meta name="x5-fullscreen" content="true" />
+  <meta name="full-screen" content="yes" />
+  <meta name="screen-orientation" content="portrait" />
+  <meta name="browsermode" content="application" />
+  <title>Раннер енергії — Вода та раціональне харчування</title>
+  <script>
+    (function () {
+      var t = 'light';
+      try {
+        var s = window.localStorage.getItem('vh_theme');
+        if (s === 'dark' || s === 'light') {
+          t = s;
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          t = 'dark';
+        }
+      } catch (e) {}
+      if (t === 'dark') {
+        document.documentElement.classList.add('dark');
+        var m = document.getElementById('metaThemeColor');
+        if (m) m.setAttribute('content', '#06151c');
+      }
+    })();
+  </script>
+  <style>
+    :root {
+      --font-sans: -apple-system, BlinkMacSystemFont, "HarmonyOS Sans", "MiSans", "PingFang SC", "Segoe UI", Roboto, "Noto Sans", Ubuntu, sans-serif;
+      --bg-ui: rgba(255, 255, 255, 0.86);
+      --bg-card: rgba(255, 255, 255, 0.94);
+      --bg-soft: rgba(236, 245, 248, 0.9);
+      --border: rgba(11, 59, 73, 0.14);
+      --text-main: #092530;
+      --text-sec: #425e6a;
+      --aqua: #0891b2;
+      --aqua-soft: rgba(8, 145, 178, 0.14);
+      --emerald: #15803d;
+      --emerald-soft: rgba(21, 128, 61, 0.14);
+      --honey: #d97706;
+      --coral: #e11d48;
+      --coral-soft: rgba(225, 29, 72, 0.14);
+      --shadow: 0 14px 36px -12px rgba(5, 32, 41, 0.28);
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --safe-left: env(safe-area-inset-left, 0px);
+      --safe-right: env(safe-area-inset-right, 0px);
+    }
+
+    html.dark {
+      --bg-ui: rgba(9, 28, 38, 0.84);
+      --bg-card: rgba(12, 34, 46, 0.94);
+      --bg-soft: rgba(19, 49, 64, 0.88);
+      --border: rgba(148, 210, 226, 0.18);
+      --text-main: #e8f5f8;
+      --text-sec: #9cb6c1;
+      --aqua: #38bdf8;
+      --aqua-soft: rgba(56, 189, 248, 0.18);
+      --emerald: #4ade80;
+      --emerald-soft: rgba(74, 222, 128, 0.16);
+      --honey: #fbbf24;
+      --coral: #fb7185;
+      --coral-soft: rgba(251, 113, 133, 0.18);
+      --shadow: 0 18px 44px -12px rgba(0, 0, 0, 0.65);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      font-family: var(--font-sans);
+      background: #06151c;
+      color: var(--text-main);
+      touch-action: none;
+      overscroll-behavior: none;
+    }
+
+    #gameCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      z-index: 1;
+    }
+
+    .hud-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: calc(10px + var(--safe-top)) calc(12px + var(--safe-right)) calc(12px + var(--safe-bottom)) calc(12px + var(--safe-left));
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .hud-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      pointer-events: auto;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 40px;
+      padding: 0 12px;
+      border-radius: 14px;
+      background: var(--bg-ui);
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      color: var(--text-main);
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.14s ease, background-color 0.2s ease;
+    }
+
+    .pill:active {
+      transform: scale(0.95);
+    }
+
+    .pill-icon {
+      width: 40px;
+      padding: 0;
+      justify-content: center;
+    }
+
+    .stats-strip {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 14px;
+      min-height: 40px;
+      border-radius: 14px;
+      background: var(--bg-ui);
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      pointer-events: auto;
+    }
+
+    .stat-item {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+
+    .stat-lbl {
+      font-size: 9.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-sec);
+    }
+
+    .stat-val {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text-main);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .bars-wrap {
+      width: 100%;
+      max-width: 440px;
+      margin: 8px auto 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .meter-box {
+      background: var(--bg-ui);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 7px 10px;
+      box-shadow: var(--shadow);
+    }
+
+    .meter-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 800;
+      margin-bottom: 5px;
+    }
+
+    .meter-name {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .meter-track {
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(128, 150, 165, 0.25);
+      overflow: hidden;
+    }
+
+    .meter-fill {
+      height: 100%;
+      width: 100%;
+      border-radius: 999px;
+      transition: width 0.14s linear, background-color 0.2s ease;
+    }
+
+    .status-banner {
+      margin: 8px auto 0;
+      padding: 7px 16px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      opacity: 0;
+      transform: translateY(-6px) scale(0.96);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      box-shadow: var(--shadow);
+    }
+
+    .status-banner.show {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .status-rush {
+      background: linear-gradient(90deg, #e11d48, #f97316);
+      color: #ffffff;
+    }
+
+    .status-crash {
+      background: linear-gradient(90deg, #334155, #1e293b);
+      color: #fda4af;
+      border: 1px solid rgba(251, 113, 133, 0.5);
+    }
+
+    .status-balance {
+      background: linear-gradient(90deg, #0891b2, #15803d);
+      color: #ffffff;
+    }
+
+    .touch-controls {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      width: 100%;
+      max-width: 560px;
+      margin: 0 auto;
+      padding-bottom: 4px;
+      pointer-events: none;
+    }
+
+    .touch-cluster {
+      display: flex;
+      gap: 10px;
+      pointer-events: auto;
+    }
+
+    .touch-btn {
+      width: 58px;
+      height: 58px;
+      border-radius: 18px;
+      background: var(--bg-ui);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+      border: 1.5px solid var(--border);
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      opacity: 0.78;
+      transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+
+    .touch-btn:active {
+      transform: scale(0.9);
+      opacity: 1;
+      border-color: var(--aqua);
+    }
+
+    @media (min-width: 1024px) {
+      .touch-btn {
+        width: 50px;
+        height: 50px;
+        opacity: 0.55;
+      }
+      .touch-btn:hover {
+        opacity: 0.95;
+      }
+    }
+
+    .overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: calc(16px + var(--safe-top)) calc(16px + var(--safe-right)) calc(16px + var(--safe-bottom)) calc(16px + var(--safe-left));
+      background: rgba(4, 18, 26, 0.56);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+      transition: opacity 0.25s ease;
+    }
+
+    .overlay.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 500px;
+      max-height: 90dvh;
+      overflow-y: auto;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 24px 22px;
+      box-shadow: var(--shadow);
+      color: var(--text-main);
+      text-align: center;
+    }
+
+    .modal-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      background: var(--aqua-soft);
+      color: var(--aqua);
+    }
+
+    .modal-title {
+      font-size: clamp(1.5rem, 4.5vw, 2rem);
+      font-weight: 800;
+      margin: 10px 0 6px;
+      letter-spacing: -0.02em;
+    }
+
+    .modal-sub {
+      font-size: 13.5px;
+      color: var(--text-sec);
+      margin: 0 0 16px;
+      line-height: 1.45;
+    }
+
+    .legend-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      text-align: left;
+      margin-bottom: 18px;
+    }
+
+    .legend-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: 16px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+    }
+
+    .legend-title {
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .legend-desc {
+      font-size: 11.5px;
+      color: var(--text-sec);
+      margin-top: 2px;
+      line-height: 1.35;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin-top: 14px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 48px;
+      padding: 0 22px;
+      border-radius: 16px;
+      font-size: 14.5px;
+      font-weight: 800;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.14s ease, filter 0.14s ease;
+      flex: 1 1 170px;
+    }
+
+    .btn:active {
+      transform: scale(0.96);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #0ea5e9, #15803d);
+      color: #ffffff;
+      box-shadow: 0 10px 24px -6px rgba(8, 145, 178, 0.5);
+    }
+
+    .btn-secondary {
+      background: var(--bg-soft);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin: 14px 0;
+    }
+
+    .stat-card {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .stat-card-val {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .stat-card-lbl {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-sec);
+    }
+
+    .tip-box {
+      background: var(--emerald-soft);
+      border: 1px solid rgba(21, 128, 61, 0.25);
+      border-radius: 16px;
+      padding: 12px 14px;
+      font-size: 12.5px;
+      color: var(--text-main);
+      text-align: left;
+      line-height: 1.45;
+      margin-top: 10px;
+    }
+
+    .sun-ico { display: none; }
+    .moon-ico { display: block; }
+    html.dark .sun-ico { display: block; }
+    html.dark .moon-ico { display: none; }
+
+    .sound-off { display: none; }
+    .muted .sound-on { display: none; }
+    .muted .sound-off { display: block; }
+
+    @media (max-width: 520px) {
+      .hide-xs { display: none; }
+      .pill { min-height: 36px; padding: 0 10px; font-size: 12px; }
+      .pill-icon { width: 36px; }
+      .stats-strip { min-height: 36px; padding: 4px 10px; gap: 8px; }
+      .stat-val { font-size: 13px; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="gameCanvas" aria-label="Ігрове поле Раннер енергії"></canvas>
+
+  <div class="hud-layer">
+    <div>
+      <div class="top-bar">
+        <div class="hud-group">
+          <a href="index.html" class="pill" aria-label="Повернутися на основний сайт">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19 12H5M12 19l-7-7 7-7"/>
+            </svg>
+            <span>На сайт</span>
+          </a>
+
+          <div class="stats-strip">
+            <div class="stat-item">
+              <span class="stat-lbl">Рахунок</span>
+              <span class="stat-val" id="hudScore">0</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-lbl">Дистанція</span>
+              <span class="stat-val" id="hudDist">0 м</span>
+            </div>
+            <div class="stat-item hide-xs">
+              <span class="stat-lbl">Рекорд</span>
+              <span class="stat-val" id="hudBest">0</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hud-group">
+          <div class="pill" id="timeIndicator" style="cursor:default;">
+            <span id="timeIconWrap"></span>
+            <span id="timeLabel" class="hide-xs">Ранок</span>
+          </div>
+
+          <button type="button" id="soundToggle" class="pill pill-icon" aria-label="Увімкнути або вимкнути звук">
+            <svg class="sound-on" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+              <path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a9.5 9.5 0 0 1 0 14"/>
+            </svg>
+            <svg class="sound-off" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+              <line x1="23" y1="9" x2="17" y2="15"/>
+              <line x1="17" y1="9" x2="23" y2="15"/>
+            </svg>
+          </button>
+
+          <button type="button" id="themeToggle" class="pill pill-icon" aria-label="Перемкнути світлу або темну тему">
+            <svg class="sun-ico" width="18" height="18" viewBox="0 0 28 28" fill="none">
+              <circle cx="14" cy="14" r="5.5" fill="#fbbf24"/>
+              <g stroke="#fbbf24" stroke-width="2.2" stroke-linecap="round">
+                <path d="M14 2.5v2.5M14 23v2.5M2.5 14H5M23 14h2.5M5.8 5.8l1.8 1.8M20.4 20.4l1.8 1.8M5.8 22.2l1.8-1.8M20.4 7.6l1.8-1.8"/>
+              </g>
+            </svg>
+            <svg class="moon-ico" width="18" height="18" viewBox="0 0 28 28" fill="none">
+              <path d="M22.5 15.8A8.8 8.8 0 0112.2 5.5a8.8 8.8 0 1010.3 10.3z" fill="#0ea5e9"/>
+            </svg>
+          </button>
+
+          <button type="button" id="pauseBtn" class="pill pill-icon" aria-label="Пауза">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+              <rect x="6" y="4" width="4" height="16" rx="1.5"/>
+              <rect x="14" y="4" width="4" height="16" rx="1.5"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="bars-wrap">
+        <div class="meter-box">
+          <div class="meter-head">
+            <span class="meter-name" style="color:var(--aqua);">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2.5C12 2.5 5 11 5 15.5A7 7 0 0019 15.5C19 11 12 2.5 12 2.5Z"/>
+              </svg>
+              Гідратація
+            </span>
+            <span id="hydrText">100%</span>
+          </div>
+          <div class="meter-track">
+            <div id="hydrBar" class="meter-fill" style="background:linear-gradient(90deg,#0284c7,#38bdf8);"></div>
+          </div>
+        </div>
+
+        <div class="meter-box">
+          <div class="meter-head">
+            <span class="meter-name" style="color:var(--emerald);">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/>
+              </svg>
+              Енергія
+            </span>
+            <span id="energyText">100%</span>
+          </div>
+          <div class="meter-track">
+            <div id="energyBar" class="meter-fill" style="background:linear-gradient(90deg,#15803d,#4ade80);"></div>
+          </div>
+        </div>
+      </div>
+
+      <div style="text-align:center;">
+        <div id="statusBanner" class="status-banner"></div>
+      </div>
+    </div>
+
+    <div class="touch-controls">
+      <div class="touch-cluster">
+        <button type="button" class="touch-btn" id="btnLeft" aria-label="Смуга ліворуч">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M15 18l-6-6 6-6"/>
+          </svg>
+        </button>
+        <button type="button" class="touch-btn" id="btnRight" aria-label="Смуга праворуч">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 18l6-6-6-6"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="touch-cluster">
+        <button type="button" class="touch-btn" id="btnSlide" aria-label="Підкат">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 9l6 6 6-6"/>
+          </svg>
+        </button>
+        <button type="button" class="touch-btn" id="btnJump" aria-label="Стрибок">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 15l-6-6-6 6"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="startOverlay" class="overlay">
+    <div class="modal">
+      <span class="modal-badge">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg>
+        Освітня аркада
+      </span>
+      <h1 class="modal-title">Раннер енергії</h1>
+      <p class="modal-sub">
+        Біжи трьома смугами, збирай чисту воду та «довгу» здорову їжу, уникай перешкод і цукрових пасток.
+      </p>
+
+      <div class="legend-grid">
+        <div class="legend-row">
+          <svg width="36" height="36" viewBox="0 0 36 36" fill="none" style="flex-shrink:0;">
+            <defs>
+              <linearGradient id="lgDrop" x1="10" y1="4" x2="26" y2="32" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#bae6fd"/><stop offset="0.5" stop-color="#0ea5e9"/><stop offset="1" stop-color="#0369a1"/>
+              </linearGradient>
+            </defs>
+            <path d="M18 4C18 4 8 15 8 22A10 10 0 0028 22C28 15 18 4 18 4Z" fill="url(#lgDrop)"/>
+            <path d="M13.5 19.5C12.5 22.5 13.5 25.5 15.5 27.5" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <div>
+            <div class="legend-title" style="color:var(--aqua);">Чиста вода (+20% гідратації)</div>
+            <div class="legend-desc">Відновлює витривалість і миттєво знімає «енергетичний провал».</div>
+          </div>
+        </div>
+
+        <div class="legend-row">
+          <svg width="36" height="36" viewBox="0 0 36 36" fill="none" style="flex-shrink:0;">
+            <rect width="36" height="36" rx="10" fill="var(--emerald-soft)"/>
+            <circle cx="14" cy="18" r="6" fill="#15803d"/>
+            <circle cx="21" cy="15" r="6.5" fill="#22c55e"/>
+            <path d="M17 20L15 29H21L19 20Z" fill="#86efac"/>
+          </svg>
+          <div>
+            <div class="legend-title" style="color:var(--emerald);">Здорова їжа (+18% енергії)</div>
+            <div class="legend-desc">Горіхи, вівсянка, броколі та риба дають стабільну енергію і комбо.</div>
+          </div>
+        </div>
+
+        <div class="legend-row">
+          <svg width="36" height="36" viewBox="0 0 36 36" fill="none" style="flex-shrink:0;">
+            <rect width="36" height="36" rx="10" fill="var(--coral-soft)"/>
+            <rect x="12" y="7" width="12" height="22" rx="3" fill="#e11d48" stroke="#9f1239" stroke-width="1.6"/>
+            <path d="M12 15H24M12 21H24" stroke="#fff" stroke-opacity="0.7" stroke-width="1.8"/>
+          </svg>
+          <div>
+            <div class="legend-title" style="color:var(--coral);">Швидкий цукор і фастфуд</div>
+            <div class="legend-desc">Дає 2 сек «цукрового стрибка», а потім 4.5 сек «провалу». Рятує вода!</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="font-size:11.5px;color:var(--text-sec);margin-bottom:6px;">
+        Керування: свайпи по екрану, кнопки внизу або клавіші A/D, W/Пробіл, S, P.
+      </div>
+
+      <div class="btn-row">
+        <button type="button" id="startBtn" class="btn btn-primary">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+          Почати гру
+        </button>
+        <a href="index.html" class="btn btn-secondary">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 12H5M12 19l-7-7 7-7"/>
+          </svg>
+          Назад до сайту
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div id="pauseOverlay" class="overlay hidden">
+    <div class="modal" style="max-width:380px;">
+      <span class="modal-badge">Пауза</span>
+      <h2 class="modal-title">Перерва на ковток води</h2>
+      <p class="modal-sub">Відпочинь секунду й продовжуй забіг до рекорду.</p>
+      <div class="btn-row" style="flex-direction:column;">
+        <button type="button" id="resumeBtn" class="btn btn-primary">Продовжити</button>
+        <button type="button" id="restartFromPauseBtn" class="btn btn-secondary">Почати заново</button>
+        <a href="index.html" class="btn btn-secondary">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 12H5M12 19l-7-7 7-7"/>
+          </svg>
+          Повернутися на сайт
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div id="gameOverOverlay" class="overlay hidden">
+    <div class="modal">
+      <span class="modal-badge" id="goReasonBadge" style="background:var(--coral-soft);color:var(--coral);">Забіг завершено</span>
+      <h2 class="modal-title" id="goTitle">Фініш!</h2>
+      <p class="modal-sub" id="goSubtitle">Спробуй покращити баланс води та енергії.</p>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span class="stat-card-val" id="goScore">0</span>
+          <span class="stat-card-lbl">Рахунок</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-card-val" id="goBest" style="color:var(--aqua);">0</span>
+          <span class="stat-card-lbl">Рекорд</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-card-val" id="goDist">0 м</span>
+          <span class="stat-card-lbl">Дистанція</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-card-val" id="goWater" style="color:var(--aqua);">0</span>
+          <span class="stat-card-lbl">Зібрано води</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-card-val" id="goHealthy" style="color:var(--emerald);">0</span>
+          <span class="stat-card-lbl">Здорової їжі</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-card-val" id="goSugar" style="color:var(--coral);">0</span>
+          <span class="stat-card-lbl">Цукрових пасток</span>
+        </div>
+      </div>
+
+      <div class="tip-box" id="goTip"></div>
+
+      <div class="btn-row">
+        <button type="button" id="retryBtn" class="btn btn-primary">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>
+          </svg>
+          Грати ще раз
+        </button>
+        <a href="index.html" class="btn btn-secondary">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 12H5M12 19l-7-7 7-7"/>
+          </svg>
+          Назад до сайту
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var store = {
+        get: function (k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } },
+        set: function (k, v) { try { window.localStorage.setItem(k, v); } catch (e) {} }
+      };
+
+      var themeBtn = document.getElementById('themeToggle');
+      var metaTheme = document.getElementById('metaThemeColor');
+      themeBtn.addEventListener('click', function () {
+        var isDark = !document.documentElement.classList.contains('dark');
+        document.documentElement.classList.toggle('dark', isDark);
+        store.set('vh_theme', isDark ? 'dark' : 'light');
+        if (metaTheme) metaTheme.setAttribute('content', isDark ? '#06151c' : '#0b3b49');
+      });
+
+      var soundEnabled = true;
+      var audioCtx = null;
+      var soundBtn = document.getElementById('soundToggle');
+
+      function initAudio() {
+        if (!audioCtx && (window.AudioContext || window.webkitAudioContext)) {
+          try {
+            audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          } catch (e) {}
+        }
+        if (audioCtx && audioCtx.state === 'suspended') {
+          try { audioCtx.resume(); } catch (e) {}
+        }
+      }
+
+      function playTone(freq, endFreq, dur, type, vol) {
+        if (!soundEnabled || !audioCtx) return;
+        try {
+          var now = audioCtx.currentTime;
+          var osc = audioCtx.createOscillator();
+          var gain = audioCtx.createGain();
+          osc.type = type || 'sine';
+          osc.frequency.setValueAtTime(freq, now);
+          if (endFreq !== freq) osc.frequency.exponentialRampToValueAtTime(Math.max(40, endFreq), now + dur);
+          gain.gain.setValueAtTime(vol || 0.12, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + dur);
+        } catch (e) {}
+      }
+
+      function sfxWater() { playTone(520, 960, 0.16, 'sine', 0.14); }
+      function sfxHealthy() { playTone(440, 660, 0.12, 'triangle', 0.13); setTimeout(function () { playTone(660, 880, 0.12, 'triangle', 0.11); }, 65); }
+      function sfxSugar() { playTone(320, 740, 0.22, 'sawtooth', 0.09); }
+      function sfxCrashStart() { playTone(260, 110, 0.35, 'sawtooth', 0.1); }
+      function sfxJump() { playTone(240, 460, 0.12, 'sine', 0.1); }
+      function sfxSlide() { playTone(220, 130, 0.12, 'triangle', 0.1); }
+      function sfxLane() { playTone(300, 380, 0.06, 'sine', 0.07); }
+      function sfxHit() { playTone(180, 55, 0.32, 'sawtooth', 0.16); }
+
+      soundBtn.addEventListener('click', function () {
+        soundEnabled = !soundEnabled;
+        soundBtn.classList.toggle('muted', !soundEnabled);
+        if (soundEnabled) { initAudio(); playTone(520, 680, 0.09, 'sine', 0.08); }
+      });
+
+      var canvas = document.getElementById('gameCanvas');
+      var ctx = canvas.getContext('2d', { alpha: false });
+      var W = 0, H = 0, DPR = 1;
+
+      function resize() {
+        DPR = Math.min(window.devicePixelRatio || 1, 2);
+        W = window.innerWidth;
+        H = window.innerHeight;
+        canvas.width = Math.round(W * DPR);
+        canvas.height = Math.round(H * DPR);
+        ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+      }
+      window.addEventListener('resize', resize);
+      resize();
+
+      var hudScore = document.getElementById('hudScore');
+      var hudDist = document.getElementById('hudDist');
+      var hudBest = document.getElementById('hudBest');
+      var hydrBar = document.getElementById('hydrBar');
+      var hydrText = document.getElementById('hydrText');
+      var energyBar = document.getElementById('energyBar');
+      var energyText = document.getElementById('energyText');
+      var statusBanner = document.getElementById('statusBanner');
+      var timeIconWrap = document.getElementById('timeIconWrap');
+      var timeLabel = document.getElementById('timeLabel');
+
+      var startOverlay = document.getElementById('startOverlay');
+      var pauseOverlay = document.getElementById('pauseOverlay');
+      var gameOverOverlay = document.getElementById('gameOverOverlay');
+
+      var bestScore = Number(store.get('runner_energii_best')) || 0;
+      hudBest.textContent = bestScore;
+
+      var STATE = 'menu';
+      var score = 0;
+      var distance = 0;
+      var hydration = 100;
+      var energy = 100;
+      var combo = 1;
+      var baseSpeed = 30;
+      var curSpeed = 30;
+      var worldZ = 0;
+      var dayTime = 0.08;
+      var lastPhase = -1;
+
+      var sugarRushTimer = 0;
+      var sugarCrashTimer = 0;
+      var balanceTimer = 0;
+      var waterWaveTimer = 0;
+      var shakeTimer = 0;
+
+      var statWater = 0;
+      var statHealthy = 0;
+      var statSugar = 0;
+
+      var player = {
+        lane: 0,
+        x: 0,
+        y: 0,
+        vy: 0,
+        jumping: false,
+        sliding: false,
+        slideTimer: 0,
+        runCycle: 0,
+        tilt: 0
+      };
+
+      var entities = [];
+      var particles = [];
+      var floats = [];
+      var props = [];
+      var stars = [];
+      var clouds = [];
+      var spawnTimer = 0;
+
+      for (var si = 0; si < 48; si++) {
+        stars.push({ x: Math.random(), y: Math.random() * 0.42, r: 0.8 + Math.random() * 1.6, p: Math.random() * 6.28 });
+      }
+      for (var ci = 0; ci < 6; ci++) {
+        clouds.push({ x: Math.random(), y: 0.08 + Math.random() * 0.22, s: 0.7 + Math.random() * 0.7, v: 0.008 + Math.random() * 0.01 });
+      }
+
+      function initProps() {
+        props = [];
+        for (var i = 0; i < 24; i++) {
+          var z = i * 5.2;
+          props.push({ side: -1, z: z, kind: i % 3 === 0 ? 'lamp' : (i % 2 === 0 ? 'tree' : 'building'), h: 0.8 + (i % 4) * 0.25 });
+          props.push({ side: 1, z: z + 2.6, kind: i % 3 === 1 ? 'lamp' : (i % 2 === 0 ? 'building' : 'tree'), h: 0.85 + ((i + 1) % 4) * 0.22 });
+        }
+      }
+      initProps();
+
+      function resetGame() {
+        score = 0;
+        distance = 0;
+        hydration = 100;
+        energy = 100;
+        combo = 1;
+        baseSpeed = 30;
+        curSpeed = 30;
+        worldZ = 0;
+        dayTime = 0.08;
+        lastPhase = -1;
+        sugarRushTimer = 0;
+        sugarCrashTimer = 0;
+        balanceTimer = 0;
+        waterWaveTimer = 0;
+        shakeTimer = 0;
+        statWater = 0;
+        statHealthy = 0;
+        statSugar = 0;
+        player.lane = 0;
+        player.x = 0;
+        player.y = 0;
+        player.vy = 0;
+        player.jumping = false;
+        player.sliding = false;
+        player.slideTimer = 0;
+        player.runCycle = 0;
+        player.tilt = 0;
+        entities = [];
+        particles = [];
+        floats = [];
+        spawnTimer = 0.4;
+        initProps();
+        updateHud();
+      }
+
+      function startGame() {
+        initAudio();
+        resetGame();
+        STATE = 'playing';
+        startOverlay.classList.add('hidden');
+        pauseOverlay.classList.add('hidden');
+        gameOverOverlay.classList.add('hidden');
+      }
+
+      function togglePause() {
+        if (STATE === 'playing') {
+          STATE = 'paused';
+          pauseOverlay.classList.remove('hidden');
+        } else if (STATE === 'paused') {
+          STATE = 'playing';
+          pauseOverlay.classList.add('hidden');
+          lastTs = performance.now();
+        }
+      }
+
+      var tips = [
+        'Чиста вода миттєво знімає «енергетичний провал» після швидких вуглеводів і відновлює концентрацію.',
+        'Складні вуглеводи (вівсянка, гречка) разом із білками та корисними жирами дають рівну енергію на 3–4 години.',
+        'Навіть легке зневоднення на 1–2% знижує витривалість і швидкість реакції під час активного руху.',
+        'Обирай воду або трав’яний чай замість солодких газованих напоїв, щоб уникати різких стрибків глюкози.'
+      ];
+
+      function endGame(reason) {
+        STATE = 'gameover';
+        sfxHit();
+        shakeTimer = 0.35;
+        var finalScore = Math.floor(score);
+        if (finalScore > bestScore) {
+          bestScore = finalScore;
+          store.set('runner_energii_best', String(bestScore));
+          hudBest.textContent = bestScore;
+        }
+        var badge = document.getElementById('goReasonBadge');
+        var title = document.getElementById('goTitle');
+        var sub = document.getElementById('goSubtitle');
+        if (reason === 'hydration') {
+          badge.textContent = 'Зневоднення';
+          title.textContent = 'Закінчилася вода!';
+          sub.textContent = 'Збирай блакитні краплі води, щоб підтримувати гідратацію.';
+        } else if (reason === 'energy') {
+          badge.textContent = 'Виснаження';
+          title.textContent = 'Закінчилася енергія!';
+          sub.textContent = 'Обирай здорову їжу для стабільного заряду сил.';
+        } else {
+          badge.textContent = 'Зіткнення';
+          title.textContent = 'Забіг зупинено!';
+          sub.textContent = 'Перестрибуй бар’єри, роби підкат під арками та оббігай фургони.';
+        }
+        document.getElementById('goScore').textContent = finalScore;
+        document.getElementById('goBest').textContent = bestScore;
+        document.getElementById('goDist').textContent = Math.floor(distance) + ' м';
+        document.getElementById('goWater').textContent = statWater;
+        document.getElementById('goHealthy').textContent = statHealthy;
+        document.getElementById('goSugar').textContent = statSugar;
+        document.getElementById('goTip').textContent = tips[Math.floor(Math.random() * tips.length)];
+        gameOverOverlay.classList.remove('hidden');
+      }
+
+      document.getElementById('startBtn').addEventListener('click', startGame);
+      document.getElementById('retryBtn').addEventListener('click', startGame);
+      document.getElementById('resumeBtn').addEventListener('click', togglePause);
+      document.getElementById('restartFromPauseBtn').addEventListener('click', startGame);
+      document.getElementById('pauseBtn').addEventListener('click', togglePause);
+
+      function moveLeft() {
+        if (STATE !== 'playing') return;
+        if (player.lane > -1) {
+          player.lane--;
+          player.tilt = -0.35;
+          sfxLane();
+        }
+      }
+
+      function moveRight() {
+        if (STATE !== 'playing') return;
+        if (player.lane < 1) {
+          player.lane++;
+          player.tilt = 0.35;
+          sfxLane();
+        }
+      }
+
+      function doJump() {
+        if (STATE !== 'playing') return;
+        if (!player.jumping) {
+          player.jumping = true;
+          player.sliding = false;
+          player.slideTimer = 0;
+          player.vy = 13.8;
+          sfxJump();
+        }
+      }
+
+      function doSlide() {
+        if (STATE !== 'playing') return;
+        if (player.jumping) {
+          player.vy = -26;
+          player.sliding = true;
+          player.slideTimer = 0.55;
+          sfxSlide();
+        } else {
+          player.sliding = true;
+          player.slideTimer = 0.65;
+          sfxSlide();
+        }
+      }
+
+      window.addEventListener('keydown', function (e) {
+        var k = e.key;
+        if (k === 'ArrowLeft' || k === 'a' || k === 'A' || k === 'ф' || k === 'Ф') { e.preventDefault(); moveLeft(); }
+        else if (k === 'ArrowRight' || k === 'd' || k === 'D' || k === 'в' || k === 'В') { e.preventDefault(); moveRight(); }
+        else if (k === 'ArrowUp' || k === 'w' || k === 'W' || k === 'ц' || k === 'Ц' || k === ' ') { e.preventDefault(); if (STATE === 'menu' || STATE === 'gameover') startGame(); else doJump(); }
+        else if (k === 'ArrowDown' || k === 's' || k === 'S' || k === 'і' || k === 'І') { e.preventDefault(); doSlide(); }
+        else if (k === 'p' || k === 'P' || k === 'Escape') { e.preventDefault(); togglePause(); }
+      });
+
+      var touchX = 0, touchY = 0, touchActive = false;
+      canvas.addEventListener('touchstart', function (e) {
+        if (e.touches.length > 0) {
+          touchX = e.touches[0].clientX;
+          touchY = e.touches[0].clientY;
+          touchActive = true;
+        }
+      }, { passive: true });
+
+      canvas.addEventListener('touchend', function (e) {
+        if (!touchActive || e.changedTouches.length === 0) return;
+        touchActive = false;
+        var dx = e.changedTouches[0].clientX - touchX;
+        var dy = e.changedTouches[0].clientY - touchY;
+        var absX = Math.abs(dx);
+        var absY = Math.abs(dy);
+        if (Math.max(absX, absY) < 24) return;
+        if (absX > absY) {
+          if (dx > 0) moveRight(); else moveLeft();
+        } else {
+          if (dy < 0) doJump(); else doSlide();
+        }
+      }, { passive: true });
+
+      document.getElementById('btnLeft').addEventListener('pointerdown', function (e) { e.preventDefault(); moveLeft(); });
+      document.getElementById('btnRight').addEventListener('pointerdown', function (e) { e.preventDefault(); moveRight(); });
+      document.getElementById('btnJump').addEventListener('pointerdown', function (e) { e.preventDefault(); doJump(); });
+      document.getElementById('btnSlide').addEventListener('pointerdown', function (e) { e.preventDefault(); doSlide(); });
+
+      function spawnParticles(lane, yOff, color, count) {
+        for (var i = 0; i < count; i++) {
+          particles.push({
+            x: lane,
+            y: yOff + 0.6,
+            z: 5.5,
+            vx: (Math.random() - 0.5) * 3.5,
+            vy: 2 + Math.random() * 4.5,
+            color: color,
+            life: 0.45 + Math.random() * 0.25,
+            maxLife: 0.7,
+            r: 3 + Math.random() * 4
+          });
+        }
+      }
+
+      function addFloat(text, color) {
+        floats.push({ text: text, color: color, life: 0.95, y: H * 0.52 });
+      }
+
+      var healthyKinds = ['nuts', 'oats', 'broccoli', 'salmon'];
+      var sugarKinds = ['soda', 'burger'];
+
+      function spawnWave() {
+        var zStart = 115;
+        var lanes = [-1, 0, 1];
+        var blockedCount = Math.random() < 0.42 ? 2 : 1;
+        var shuffled = lanes.slice().sort(function () { return Math.random() - 0.5; });
+        var obstacleLanes = shuffled.slice(0, blockedCount);
+        var freeLanes = shuffled.slice(blockedCount);
+
+        obstacleLanes.forEach(function (ln) {
+          var r = Math.random();
+          var type = r < 0.36 ? 'barrier' : (r < 0.68 ? 'arch' : 'van');
+          entities.push({ cat: 'obs', type: type, lane: ln, z: zStart, hit: false });
+        });
+
+        var itemLane = freeLanes[Math.floor(Math.random() * freeLanes.length)];
+        var itemRoll = Math.random();
+        var itemType = 'water';
+        var sub = 'water';
+
+        if (sugarCrashTimer > 0 || hydration < 45) {
+          itemType = itemRoll < 0.62 ? 'water' : (itemRoll < 0.88 ? 'healthy' : 'sugar');
+        } else {
+          itemType = itemRoll < 0.38 ? 'water' : (itemRoll < 0.76 ? 'healthy' : 'sugar');
+        }
+
+        if (itemType === 'healthy') {
+          sub = healthyKinds[Math.floor(Math.random() * healthyKinds.length)];
+        } else if (itemType === 'sugar') {
+          sub = sugarKinds[Math.floor(Math.random() * sugarKinds.length)];
+        }
+
+        var count = itemType === 'water' && Math.random() < 0.45 ? 3 : 1;
+        for (var i = 0; i < count; i++) {
+          entities.push({ cat: 'item', type: itemType, sub: sub, lane: itemLane, z: zStart + i * 6.5, bob: Math.random() * 6.28, taken: false });
+        }
+
+        if (freeLanes.length > 1 && Math.random() < 0.5) {
+          var extraLane = freeLanes[1];
+          var isSug = Math.random() < 0.45;
+          entities.push({
+            cat: 'item',
+            type: isSug ? 'sugar' : 'healthy',
+            sub: isSug ? sugarKinds[Math.floor(Math.random() * sugarKinds.length)] : healthyKinds[Math.floor(Math.random() * healthyKinds.length)],
+            lane: extraLane,
+            z: zStart + 4,
+            bob: Math.random() * 6.28,
+            taken: false
+          });
+        }
+      }
+
+      function lerp(a, b, t) { return a + (b - a) * t; }
+      function lerpColor(c1, c2, t) {
+        var r = Math.round(lerp(c1[0], c2[0], t));
+        var g = Math.round(lerp(c1[1], c2[1], t));
+        var b = Math.round(lerp(c1[2], c2[2], t));
+        return 'rgb(' + r + ',' + g + ',' + b + ')';
+      }
+
+      var skyPalettes = [
+        { top: [34, 145, 212], bot: [253, 216, 152], ground: [68, 142, 92], road: [62, 74, 86] },
+        { top: [14, 132, 214], bot: [168, 224, 250], ground: [52, 154, 86], road: [58, 70, 82] },
+        { top: [38, 48, 114], bot: [244, 128, 74], ground: [44, 96, 74], road: [46, 54, 66] },
+        { top: [7, 19, 36], bot: [22, 48, 78], ground: [18, 48, 44], road: [28, 36, 48] }
+      ];
+
+      var phaseNames = ['Ранок', 'День', 'Вечір', 'Ніч'];
+      var phaseSvgs = [
+        '<svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="14" r="5" fill="#fbbf24"/><path d="M3 18h18M12 4v3M6 8l2 2M18 8l-2 2" stroke="#f59e0b" stroke-width="2" stroke-linecap="round"/></svg>',
+        '<svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="5" fill="#facc15"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1" stroke="#f59e0b" stroke-width="2" stroke-linecap="round"/></svg>',
+        '<svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="15" r="5" fill="#fb923c"/><path d="M3 19h18M7 9l2 2M17 9l-2 2" stroke="#f97316" stroke-width="2" stroke-linecap="round"/></svg>',
+        '<svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z" fill="#38bdf8"/></svg>'
+      ];
+
+      function updateTimeIndicator(phase) {
+        if (phase === lastPhase) return;
+        lastPhase = phase;
+        timeIconWrap.innerHTML = phaseSvgs[phase];
+        timeLabel.textContent = phaseNames[phase];
+      }
+
+      function updateHud() {
+        hudScore.textContent = Math.floor(score);
+        hudDist.textContent = Math.floor(distance) + ' м';
+        var hPct = Math.max(0, Math.min(100, Math.round(hydration)));
+        var ePct = Math.max(0, Math.min(100, Math.round(energy)));
+        hydrText.textContent = hPct + '%';
+        energyText.textContent = ePct + '%';
+        hydrBar.style.width = hPct + '%';
+        energyBar.style.width = ePct + '%';
+        hydrBar.style.background = hPct < 25 ? '#e11d48' : 'linear-gradient(90deg,#0284c7,#38bdf8)';
+        energyBar.style.background = sugarCrashTimer > 0 ? '#94a3b8' : (sugarRushTimer > 0 ? 'linear-gradient(90deg,#e11d48,#f97316)' : (ePct < 25 ? '#e11d48' : 'linear-gradient(90deg,#15803d,#4ade80)'));
+
+        if (sugarRushTimer > 0) {
+          statusBanner.className = 'status-banner status-rush show';
+          statusBanner.textContent = 'ЦУКРОВИЙ СТРИБОК! x1.55';
+        } else if (sugarCrashTimer > 0) {
+          statusBanner.className = 'status-banner status-crash show';
+          statusBanner.textContent = 'ЕНЕРГЕТИЧНИЙ ПРОВАЛ — ШУКАЙ ВОДУ!';
+        } else if (balanceTimer > 0 || (hydration > 75 && energy > 75 && combo >= 3)) {
+          statusBanner.className = 'status-banner status-balance show';
+          statusBanner.textContent = 'ІДЕАЛЬНИЙ БАЛАНС! x' + Math.min(5, combo);
+        } else {
+          statusBanner.className = 'status-banner';
+        }
+      }
+
+      function project(laneX, worldY, z) {
+        var horizonY = H * 0.40;
+        var camH = 3.2;
+        var fov = Math.min(W, H) * 0.78;
+        var dz = Math.max(1.2, z);
+        var scale = fov / dz;
+        var laneSpacing = 2.45;
+        var sx = W * 0.5 + (laneX * laneSpacing) * scale;
+        var sy = horizonY + (camH - worldY) * scale;
+        return { x: sx, y: sy, s: scale };
+      }
+
+      function drawSkyAndGround(nightFactor) {
+        var idx = Math.floor(dayTime * 4) % 4;
+        var nextIdx = (idx + 1) % 4;
+        var frac = (dayTime * 4) % 1;
+        updateTimeIndicator(idx);
+
+        var p1 = skyPalettes[idx];
+        var p2 = skyPalettes[nextIdx];
+        var horizonY = H * 0.40;
+
+        var skyGrad = ctx.createLinearGradient(0, 0, 0, horizonY);
+        skyGrad.addColorStop(0, lerpColor(p1.top, p2.top, frac));
+        skyGrad.addColorStop(1, lerpColor(p1.bot, p2.bot, frac));
+        ctx.fillStyle = skyGrad;
+        ctx.fillRect(0, 0, W, horizonY + 2);
+
+        if (nightFactor > 0.05) {
+          ctx.fillStyle = '#e0f2fe';
+          for (var i = 0; i < stars.length; i++) {
+            var st = stars[i];
+            var alpha = nightFactor * (0.45 + 0.55 * Math.sin(worldZ * 0.08 + st.p));
+            ctx.globalAlpha = Math.max(0, alpha);
+            ctx.beginPath();
+            ctx.arc(st.x * W, st.y * H, st.r, 0, 6.28);
+            ctx.fill();
+          }
+          ctx.globalAlpha = 1;
+        }
+
+        var sunPhase = (dayTime + 0.12) % 1;
+        var isSun = sunPhase < 0.62;
+        var arcT = isSun ? (sunPhase / 0.62) : ((sunPhase - 0.62) / 0.38);
+        var orbX = W * (0.12 + arcT * 0.76);
+        var orbY = horizonY - Math.sin(arcT * Math.PI) * (horizonY * 0.72) + 12;
+
+        if (isSun) {
+          var sGlow = ctx.createRadialGradient(orbX, orbY, 6, orbX, orbY, 56);
+          sGlow.addColorStop(0, 'rgba(254, 240, 138, 0.95)');
+          sGlow.addColorStop(0.4, 'rgba(251, 191, 36, 0.45)');
+          sGlow.addColorStop(1, 'rgba(251, 191, 36, 0)');
+          ctx.fillStyle = sGlow;
+          ctx.beginPath();
+          ctx.arc(orbX, orbY, 56, 0, 6.28);
+          ctx.fill();
+          ctx.fillStyle = '#fef08a';
+          ctx.beginPath();
+          ctx.arc(orbX, orbY, 20, 0, 6.28);
+          ctx.fill();
+        } else {
+          var mGlow = ctx.createRadialGradient(orbX, orbY, 4, orbX, orbY, 42);
+          mGlow.addColorStop(0, 'rgba(224, 242, 254, 0.9)');
+          mGlow.addColorStop(1, 'rgba(56, 189, 248, 0)');
+          ctx.fillStyle = mGlow;
+          ctx.beginPath();
+          ctx.arc(orbX, orbY, 42, 0, 6.28);
+          ctx.fill();
+          ctx.fillStyle = '#e0f2fe';
+          ctx.beginPath();
+          ctx.arc(orbX, orbY, 15, 0, 6.28);
+          ctx.fill();
+        }
+
+        ctx.fillStyle = nightFactor > 0.5 ? 'rgba(148, 184, 204, 0.16)' : 'rgba(255, 255, 255, 0.55)';
+        for (var c = 0; c < clouds.length; c++) {
+          var cl = clouds[c];
+          var cx = cl.x * W;
+          var cy = cl.y * H;
+          var r = 24 * cl.s;
+          ctx.beginPath();
+          ctx.arc(cx, cy, r, 0, 6.28);
+          ctx.arc(cx + r * 0.9, cy - r * 0.25, r * 0.8, 0, 6.28);
+          ctx.arc(cx + r * 1.7, cy + r * 0.05, r * 0.7, 0, 6.28);
+          ctx.fill();
+        }
+
+        ctx.fillStyle = lerpColor(p1.ground, p2.ground, frac);
+        ctx.fillRect(0, horizonY, W, H - horizonY);
+
+        var farL = project(-1.75, 0, 120);
+        var farR = project(1.75, 0, 120);
+        var nearL = project(-1.75, 0, 1.4);
+        var nearR = project(1.75, 0, 1.4);
+
+        ctx.fillStyle = lerpColor(p1.road, p2.road, frac);
+        ctx.beginPath();
+        ctx.moveTo(farL.x, farL.y);
+        ctx.lineTo(farR.x, farR.y);
+        ctx.lineTo(nearR.x, nearR.y);
+        ctx.lineTo(nearL.x, nearL.y);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.strokeStyle = nightFactor > 0.5 ? '#38bdf8' : '#e2e8f0';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(farL.x, farL.y); ctx.lineTo(nearL.x, nearL.y);
+        ctx.moveTo(farR.x, farR.y); ctx.lineTo(nearR.x, nearR.y);
+        ctx.stroke();
+
+        var dashLen = 6;
+        var offset = worldZ % dashLen;
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.52)';
+        for (var z = 4; z < 115; z += dashLen) {
+          var z1 = Math.max(1.6, z - offset);
+          var z2 = z1 + 2.8;
+          if (z2 < 2) continue;
+          var pA1 = project(-0.5, 0, z1), pA2 = project(-0.5, 0, z2);
+          var pB1 = project(0.5, 0, z1), pB2 = project(0.5, 0, z2);
+          ctx.lineWidth = Math.max(1.2, pA1.s * 0.07);
+          ctx.beginPath();
+          ctx.moveTo(pA1.x, pA1.y); ctx.lineTo(pA2.x, pA2.y);
+          ctx.moveTo(pB1.x, pB1.y); ctx.lineTo(pB2.x, pB2.y);
+          ctx.stroke();
+        }
+      }
+
+      function drawProp(pr, nightFactor) {
+        var p = project(pr.side * 2.55, 0, pr.z);
+        if (p.s < 2) return;
+        var s = p.s;
+        if (pr.kind === 'tree') {
+          ctx.fillStyle = '#78350f';
+          ctx.fillRect(p.x - s * 0.14, p.y - s * 1.1, s * 0.28, s * 1.1);
+          ctx.fillStyle = nightFactor > 0.5 ? '#14532d' : '#15803d';
+          ctx.beginPath();
+          ctx.arc(p.x, p.y - s * 1.55, s * 0.72, 0, 6.28);
+          ctx.fill();
+          ctx.fillStyle = nightFactor > 0.5 ? '#166534' : '#22c55e';
+          ctx.beginPath();
+          ctx.arc(p.x - s * 0.2, p.y - s * 1.75, s * 0.45, 0, 6.28);
+          ctx.fill();
+        } else if (pr.kind === 'lamp') {
+          ctx.fillStyle = '#475569';
+          ctx.fillRect(p.x - s * 0.07, p.y - s * 2.5, s * 0.14, s * 2.5);
+          var armDir = -pr.side;
+          ctx.fillRect(p.x, p.y - s * 2.5, armDir * s * 0.65, s * 0.1);
+          var lx = p.x + armDir * s * 0.62;
+          var ly = p.y - s * 2.42;
+          if (nightFactor > 0.25) {
+            var lg = ctx.createRadialGradient(lx, ly, s * 0.05, lx, ly, s * 1.15);
+            lg.addColorStop(0, 'rgba(254, 240, 138, ' + (0.85 * nightFactor) + ')');
+            lg.addColorStop(1, 'rgba(254, 240, 138, 0)');
+            ctx.fillStyle = lg;
+            ctx.beginPath();
+            ctx.arc(lx, ly, s * 1.15, 0, 6.28);
+            ctx.fill();
+          }
+          ctx.fillStyle = nightFactor > 0.25 ? '#fef08a' : '#cbd5e1';
+          ctx.beginPath();
+          ctx.arc(lx, ly, s * 0.14, 0, 6.28);
+          ctx.fill();
+        } else {
+          var bh = s * 3.1 * pr.h;
+          var bw = s * 1.6;
+          var bx = pr.side < 0 ? p.x - bw - s * 0.5 : p.x + s * 0.5;
+          ctx.fillStyle = nightFactor > 0.5 ? '#0f2937' : '#334155';
+          ctx.fillRect(bx, p.y - bh, bw, bh);
+          ctx.fillStyle = nightFactor > 0.3 ? 'rgba(253, 224, 71, 0.72)' : 'rgba(186, 230, 253, 0.55)';
+          var rows = 4;
+          for (var r = 0; r < rows; r++) {
+            var wy = p.y - bh + s * 0.35 + r * (bh / (rows + 0.6));
+            ctx.fillRect(bx + bw * 0.18, wy, bw * 0.24, s * 0.25);
+            ctx.fillRect(bx + bw * 0.58, wy, bw * 0.24, s * 0.25);
+          }
+        }
+      }
+
+      function drawObstacle(ob) {
+        var p = project(ob.lane, 0, ob.z);
+        var s = p.s;
+        if (s < 2) return;
+
+        if (ob.type === 'barrier') {
+          var bw = s * 1.75;
+          var bh = s * 0.92;
+          ctx.fillStyle = 'rgba(0,0,0,0.28)';
+          ctx.fillRect(p.x - bw * 0.5, p.y - s * 0.05, bw, s * 0.14);
+          ctx.fillStyle = '#334155';
+          ctx.fillRect(p.x - bw * 0.44, p.y - bh, s * 0.14, bh);
+          ctx.fillRect(p.x + bw * 0.30, p.y - bh, s * 0.14, bh);
+          ctx.fillStyle = '#f59e0b';
+          ctx.fillRect(p.x - bw * 0.5, p.y - bh, bw, bh * 0.52);
+          ctx.fillStyle = '#0f172a';
+          for (var i = -2; i <= 2; i++) {
+            ctx.beginPath();
+            ctx.moveTo(p.x + i * bw * 0.2, p.y - bh);
+            ctx.lineTo(p.x + i * bw * 0.2 + bw * 0.09, p.y - bh);
+            ctx.lineTo(p.x + i * bw * 0.2 - bw * 0.01, p.y - bh * 0.48);
+            ctx.lineTo(p.x + i * bw * 0.2 - bw * 0.1, p.y - bh * 0.48);
+            ctx.closePath();
+            ctx.fill();
+          }
+        } else if (ob.type === 'arch') {
+          var aw = s * 1.95;
+          var ah = s * 2.15;
+          var barH = s * 0.95;
+          ctx.fillStyle = '#475569';
+          ctx.fillRect(p.x - aw * 0.48, p.y - ah, s * 0.15, ah);
+          ctx.fillRect(p.x + aw * 0.33, p.y - ah, s * 0.15, ah);
+          ctx.fillStyle = '#0284c7';
+          ctx.fillRect(p.x - aw * 0.5, p.y - ah, aw, barH);
+          ctx.strokeStyle = '#e0f2fe';
+          ctx.lineWidth = Math.max(1.5, s * 0.06);
+          ctx.strokeRect(p.x - aw * 0.46, p.y - ah + s * 0.08, aw * 0.92, barH - s * 0.16);
+          ctx.fillStyle = '#ffffff';
+          ctx.beginPath();
+          ctx.moveTo(p.x - s * 0.22, p.y - ah + barH * 0.38);
+          ctx.lineTo(p.x + s * 0.22, p.y - ah + barH * 0.38);
+          ctx.lineTo(p.x, p.y - ah + barH * 0.74);
+          ctx.closePath();
+          ctx.fill();
+        } else {
+          var vw = s * 1.88;
+          var vh = s * 2.25;
+          ctx.fillStyle = 'rgba(0,0,0,0.34)';
+          ctx.beginPath();
+          ctx.ellipse(p.x, p.y, vw * 0.54, s * 0.18, 0, 0, 6.28);
+          ctx.fill();
+          ctx.fillStyle = '#e11d48';
+          ctx.fillRect(p.x - vw * 0.5, p.y - vh, vw, vh * 0.88);
+          ctx.fillStyle = '#fef08a';
+          ctx.fillRect(p.x - vw * 0.5, p.y - vh * 0.55, vw, vh * 0.16);
+          ctx.fillStyle = '#0f172a';
+          ctx.fillRect(p.x - vw * 0.42, p.y - vh * 0.92, vw * 0.84, vh * 0.28);
+          ctx.fillStyle = '#facc15';
+          ctx.beginPath();
+          ctx.arc(p.x - vw * 0.34, p.y - vh * 0.24, s * 0.13, 0, 6.28);
+          ctx.arc(p.x + vw * 0.34, p.y - vh * 0.24, s * 0.13, 0, 6.28);
+          ctx.fill();
+          ctx.fillStyle = '#1e293b';
+          ctx.fillRect(p.x - vw * 0.44, p.y - vh * 0.14, vw * 0.22, vh * 0.16);
+          ctx.fillRect(p.x + vw * 0.22, p.y - vh * 0.14, vw * 0.22, vh * 0.16);
+        }
+      }
+
+      function drawItem(it) {
+        var bobY = 0.72 + Math.sin(worldZ * 0.22 + it.bob) * 0.16;
+        var p = project(it.lane, bobY, it.z);
+        var pg = project(it.lane, 0, it.z);
+        var s = p.s;
+        if (s < 2) return;
+
+        ctx.fillStyle = 'rgba(0,0,0,0.22)';
+        ctx.beginPath();
+        ctx.ellipse(pg.x, pg.y, s * 0.4, s * 0.12, 0, 0, 6.28);
+        ctx.fill();
+
+        if (it.type === 'water') {
+          var g = ctx.createRadialGradient(p.x - s * 0.15, p.y - s * 0.2, s * 0.08, p.x, p.y, s * 0.65);
+          g.addColorStop(0, '#e0f2fe');
+          g.addColorStop(0.45, '#38bdf8');
+          g.addColorStop(1, '#0284c7');
+          ctx.fillStyle = g;
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y - s * 0.68);
+          ctx.bezierCurveTo(p.x + s * 0.56, p.y - s * 0.05, p.x + s * 0.52, p.y + s * 0.54, p.x, p.y + s * 0.54);
+          ctx.bezierCurveTo(p.x - s * 0.52, p.y + s * 0.54, p.x - s * 0.56, p.y - s * 0.05, p.x, p.y - s * 0.68);
+          ctx.fill();
+          ctx.strokeStyle = 'rgba(255,255,255,0.85)';
+          ctx.lineWidth = Math.max(1.5, s * 0.08);
+          ctx.beginPath();
+          ctx.arc(p.x - s * 0.1, p.y + s * 0.12, s * 0.24, 2.3, 3.6);
+          ctx.stroke();
+        } else if (it.type === 'healthy') {
+          var hg = ctx.createRadialGradient(p.x, p.y, s * 0.1, p.x, p.y, s * 0.85);
+          hg.addColorStop(0, 'rgba(74, 222, 128, 0.35)');
+          hg.addColorStop(1, 'rgba(74, 222, 128, 0)');
+          ctx.fillStyle = hg;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, s * 0.85, 0, 6.28);
+          ctx.fill();
+
+          if (it.sub === 'broccoli') {
+            ctx.fillStyle = '#86efac';
+            ctx.fillRect(p.x - s * 0.12, p.y, s * 0.24, s * 0.48);
+            ctx.fillStyle = '#15803d';
+            ctx.beginPath();
+            ctx.arc(p.x - s * 0.22, p.y - s * 0.12, s * 0.28, 0, 6.28);
+            ctx.arc(p.x + s * 0.22, p.y - s * 0.12, s * 0.28, 0, 6.28);
+            ctx.fill();
+            ctx.fillStyle = '#22c55e';
+            ctx.beginPath();
+            ctx.arc(p.x, p.y - s * 0.3, s * 0.32, 0, 6.28);
+            ctx.fill();
+          } else if (it.sub === 'salmon') {
+            ctx.fillStyle = '#fb923c';
+            ctx.beginPath();
+            ctx.ellipse(p.x, p.y, s * 0.56, s * 0.34, -0.2, 0, 6.28);
+            ctx.fill();
+            ctx.strokeStyle = '#ffedd5';
+            ctx.lineWidth = Math.max(1.5, s * 0.07);
+            ctx.beginPath();
+            ctx.moveTo(p.x - s * 0.22, p.y - s * 0.24); ctx.lineTo(p.x - s * 0.06, p.y + s * 0.26);
+            ctx.moveTo(p.x + s * 0.08, p.y - s * 0.26); ctx.lineTo(p.x + s * 0.24, p.y + s * 0.22);
+            ctx.stroke();
+          } else if (it.sub === 'oats') {
+            ctx.fillStyle = '#15803d';
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, s * 0.48, 0, Math.PI);
+            ctx.fill();
+            ctx.fillStyle = '#fef3c7';
+            ctx.beginPath();
+            ctx.ellipse(p.x, p.y, s * 0.48, s * 0.18, 0, 0, 6.28);
+            ctx.fill();
+            ctx.fillStyle = '#d97706';
+            ctx.beginPath();
+            ctx.arc(p.x - s * 0.14, p.y - s * 0.04, s * 0.08, 0, 6.28);
+            ctx.arc(p.x + s * 0.12, p.y + s * 0.02, s * 0.08, 0, 6.28);
+            ctx.fill();
+          } else {
+            ctx.fillStyle = '#b45309';
+            ctx.beginPath();
+            ctx.ellipse(p.x, p.y, s * 0.48, s * 0.36, 0, 0, 6.28);
+            ctx.fill();
+            ctx.strokeStyle = '#78350f';
+            ctx.lineWidth = Math.max(1.5, s * 0.07);
+            ctx.beginPath();
+            ctx.moveTo(p.x - s * 0.32, p.y);
+            ctx.quadraticCurveTo(p.x, p.y - s * 0.2, p.x + s * 0.32, p.y);
+            ctx.stroke();
+          }
+        } else {
+          var sg = ctx.createRadialGradient(p.x, p.y, s * 0.1, p.x, p.y, s * 0.85);
+          sg.addColorStop(0, 'rgba(225, 29, 72, 0.36)');
+          sg.addColorStop(1, 'rgba(225, 29, 72, 0)');
+          ctx.fillStyle = sg;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, s * 0.85, 0, 6.28);
+          ctx.fill();
+
+          if (it.sub === 'soda') {
+            ctx.fillStyle = '#e11d48';
+            ctx.fillRect(p.x - s * 0.28, p.y - s * 0.52, s * 0.56, s * 0.96);
+            ctx.fillStyle = '#e2e8f0';
+            ctx.fillRect(p.x - s * 0.24, p.y - s * 0.58, s * 0.48, s * 0.1);
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(p.x - s * 0.28, p.y - s * 0.1, s * 0.56, s * 0.16);
+          } else {
+            ctx.fillStyle = '#f59e0b';
+            ctx.beginPath();
+            ctx.arc(p.x, p.y - s * 0.08, s * 0.44, Math.PI, 0);
+            ctx.fill();
+            ctx.fillStyle = '#22c55e';
+            ctx.fillRect(p.x - s * 0.46, p.y - s * 0.08, s * 0.92, s * 0.1);
+            ctx.fillStyle = '#78350f';
+            ctx.fillRect(p.x - s * 0.46, p.y + s * 0.02, s * 0.92, s * 0.16);
+            ctx.fillStyle = '#d97706';
+            ctx.fillRect(p.x - s * 0.42, p.y + s * 0.18, s * 0.84, s * 0.16);
+          }
+        }
+      }
+
+      function drawPlayer() {
+        var pGround = project(player.x, 0, 5.5);
+        var pBody = project(player.x, player.y, 5.5);
+        var s = pBody.s;
+        var shadowScale = Math.max(0.35, 1 - player.y * 0.18);
+
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.34)';
+        ctx.beginPath();
+        ctx.ellipse(pGround.x, pGround.y, s * 0.56 * shadowScale, s * 0.18 * shadowScale, 0, 0, 6.28);
+        ctx.fill();
+
+        ctx.save();
+        ctx.translate(pBody.x, pBody.y);
+        ctx.rotate(player.tilt);
+
+        var slideSquash = player.sliding ? 0.52 : 1;
+        ctx.scale(1, slideSquash);
+
+        var swing = Math.sin(player.runCycle);
+        var legL = player.jumping ? -0.35 : swing * 0.42;
+        var legR = player.jumping ? 0.28 : -swing * 0.42;
+
+        ctx.lineCap = 'round';
+        ctx.strokeStyle = '#0f172a';
+        ctx.lineWidth = s * 0.22;
+        ctx.beginPath();
+        ctx.moveTo(-s * 0.18, -s * 0.72);
+        ctx.lineTo(-s * 0.22 + legL * s * 0.25, -s * 0.12 - Math.max(0, legL) * s * 0.35);
+        ctx.moveTo(s * 0.18, -s * 0.72);
+        ctx.lineTo(s * 0.22 + legR * s * 0.25, -s * 0.12 - Math.max(0, legR) * s * 0.35);
+        ctx.stroke();
+
+        ctx.fillStyle = '#38bdf8';
+        ctx.beginPath();
+        ctx.arc(-s * 0.22 + legL * s * 0.25, -s * 0.08 - Math.max(0, legL) * s * 0.35, s * 0.14, 0, 6.28);
+        ctx.arc(s * 0.22 + legR * s * 0.25, -s * 0.08 - Math.max(0, legR) * s * 0.35, s * 0.14, 0, 6.28);
+        ctx.fill();
+
+        var shirtGrad = ctx.createLinearGradient(0, -s * 1.55, 0, -s * 0.65);
+        if (sugarRushTimer > 0) {
+          shirtGrad.addColorStop(0, '#fb7185'); shirtGrad.addColorStop(1, '#e11d48');
+        } else if (sugarCrashTimer > 0) {
+          shirtGrad.addColorStop(0, '#64748b'); shirtGrad.addColorStop(1, '#334155');
+        } else {
+          shirtGrad.addColorStop(0, '#38bdf8'); shirtGrad.addColorStop(1, '#0284c7');
+        }
+        ctx.fillStyle = shirtGrad;
+        ctx.beginPath();
+        ctx.roundRect(-s * 0.36, -s * 1.52, s * 0.72, s * 0.86, s * 0.18);
+        ctx.fill();
+
+        ctx.fillStyle = '#4ade80';
+        ctx.beginPath();
+        ctx.roundRect(-s * 0.22, -s * 1.38, s * 0.44, s * 0.48, s * 0.1);
+        ctx.fill();
+
+        ctx.strokeStyle = '#fde68a';
+        ctx.lineWidth = s * 0.16;
+        ctx.beginPath();
+        ctx.moveTo(-s * 0.38, -s * 1.36);
+        ctx.lineTo(-s * 0.52, -s * 0.92 + legR * s * 0.38);
+        ctx.moveTo(s * 0.38, -s * 1.36);
+        ctx.lineTo(s * 0.52, -s * 0.92 + legL * s * 0.38);
+        ctx.stroke();
+
+        ctx.fillStyle = '#fde68a';
+        ctx.beginPath();
+        ctx.arc(0, -s * 1.82, s * 0.28, 0, 6.28);
+        ctx.fill();
+        ctx.fillStyle = '#0f172a';
+        ctx.beginPath();
+        ctx.arc(0, -s * 1.86, s * 0.29, Math.PI * 0.95, Math.PI * 2.05);
+        ctx.fill();
+
+        ctx.restore();
+      }
+
+      function drawEffects() {
+        for (var i = 0; i < particles.length; i++) {
+          var pt = particles[i];
+          var pp = project(pt.x, pt.y, pt.z);
+          ctx.globalAlpha = Math.max(0, pt.life / pt.maxLife);
+          ctx.fillStyle = pt.color;
+          ctx.beginPath();
+          ctx.arc(pp.x, pp.y, pt.r, 0, 6.28);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+
+        ctx.font = '800 18px ' + getComputedStyle(document.body).fontFamily;
+        ctx.textAlign = 'center';
+        for (var f = 0; f < floats.length; f++) {
+          var fl = floats[f];
+          ctx.globalAlpha = Math.max(0, fl.life);
+          ctx.fillStyle = fl.color;
+          ctx.fillText(fl.text, W * 0.5, fl.y);
+        }
+        ctx.globalAlpha = 1;
+
+        if (sugarRushTimer > 0) {
+          var pulse = 0.22 + 0.12 * Math.sin(performance.now() * 0.025);
+          var rg = ctx.createRadialGradient(W * 0.5, H * 0.5, W * 0.2, W * 0.5, H * 0.5, Math.max(W, H) * 0.72);
+          rg.addColorStop(0, 'rgba(249, 115, 22, 0)');
+          rg.addColorStop(1, 'rgba(225, 29, 72, ' + pulse + ')');
+          ctx.fillStyle = rg;
+          ctx.fillRect(0, 0, W, H);
+
+          ctx.strokeStyle = 'rgba(255, 255, 255, 0.35)';
+          ctx.lineWidth = 2;
+          for (var l = 0; l < 10; l++) {
+            var ang = (l / 10) * Math.PI * 2 + (performance.now() * 0.002);
+            ctx.beginPath();
+            ctx.moveTo(W * 0.5 + Math.cos(ang) * W * 0.28, H * 0.5 + Math.sin(ang) * H * 0.28);
+            ctx.lineTo(W * 0.5 + Math.cos(ang) * W * 0.65, H * 0.5 + Math.sin(ang) * H * 0.65);
+            ctx.stroke();
+          }
+        }
+
+        if (sugarCrashTimer > 0) {
+          var cg = ctx.createRadialGradient(W * 0.5, H * 0.5, W * 0.14, W * 0.5, H * 0.5, Math.max(W, H) * 0.68);
+          cg.addColorStop(0, 'rgba(15, 23, 42, 0.12)');
+          cg.addColorStop(1, 'rgba(6, 12, 22, 0.68)');
+          ctx.fillStyle = cg;
+          ctx.fillRect(0, 0, W, H);
+        }
+
+        if (waterWaveTimer > 0) {
+          var wAlpha = waterWaveTimer * 0.45;
+          var wg = ctx.createRadialGradient(W * 0.5, H * 0.65, (1 - waterWaveTimer) * W * 0.5, W * 0.5, H * 0.65, (1.2 - waterWaveTimer * 0.6) * W);
+          wg.addColorStop(0, 'rgba(56, 189, 248, 0)');
+          wg.addColorStop(0.5, 'rgba(56, 189, 248, ' + wAlpha + ')');
+          wg.addColorStop(1, 'rgba(186, 230, 253, 0)');
+          ctx.fillStyle = wg;
+          ctx.fillRect(0, 0, W, H);
+        }
+      }
+
+      function update(dt) {
+        for (var c = 0; c < clouds.length; c++) {
+          clouds[c].x += clouds[c].v * dt;
+          if (clouds[c].x > 1.15) clouds[c].x = -0.15;
+        }
+
+        if (STATE !== 'playing') {
+          if (STATE === 'menu') {
+            worldZ += 14 * dt;
+            dayTime = (dayTime + dt * 0.008) % 1;
+            for (var p0 = 0; p0 < props.length; p0++) {
+              props[p0].z -= 14 * dt;
+              if (props[p0].z < 1.5) props[p0].z += 124;
+            }
+          }
+          return;
+        }
+
+        baseSpeed = Math.min(54, 30 + distance * 0.012);
+        var mult = 1;
+        if (sugarRushTimer > 0) {
+          sugarRushTimer -= dt;
+          mult = 1.55;
+          if (sugarRushTimer <= 0) {
+            sugarRushTimer = 0;
+            sugarCrashTimer = 4.5;
+            sfxCrashStart();
+            addFloat('ЕНЕРГЕТИЧНИЙ ПРОВАЛ!', '#fb7185');
+          }
+        } else if (sugarCrashTimer > 0) {
+          sugarCrashTimer -= dt;
+          mult = 0.62;
+          if (sugarCrashTimer < 0) sugarCrashTimer = 0;
+        }
+
+        if (balanceTimer > 0) balanceTimer = Math.max(0, balanceTimer - dt);
+        if (waterWaveTimer > 0) waterWaveTimer = Math.max(0, waterWaveTimer - dt * 1.4);
+        if (shakeTimer > 0) shakeTimer = Math.max(0, shakeTimer - dt);
+
+        curSpeed = lerp(curSpeed, baseSpeed * mult, Math.min(1, dt * 6));
+        worldZ += curSpeed * dt;
+        distance += curSpeed * dt * 0.35;
+        score += curSpeed * dt * 0.25 * combo;
+        dayTime = (dayTime + dt * 0.011) % 1;
+
+        var hydrDrain = 2.6 + (sugarRushTimer > 0 ? 1.8 : 0);
+        var energyDrain = 2.4 + (sugarCrashTimer > 0 ? 4.8 : 0);
+        hydration = Math.max(0, hydration - hydrDrain * dt);
+        energy = Math.max(0, energy - energyDrain * dt);
+
+        if (hydration <= 0) { endGame('hydration'); return; }
+        if (energy <= 0) { endGame('energy'); return; }
+
+        player.x = lerp(player.x, player.lane, Math.min(1, dt * 14));
+        player.tilt = lerp(player.tilt, 0, Math.min(1, dt * 10));
+        player.runCycle += dt * (curSpeed * 0.42);
+
+        if (player.jumping) {
+          player.y += player.vy * dt;
+          player.vy -= 36 * dt;
+          if (player.y <= 0) {
+            player.y = 0;
+            player.vy = 0;
+            player.jumping = false;
+          }
+        }
+
+        if (player.sliding) {
+          player.slideTimer -= dt;
+          if (player.slideTimer <= 0) player.sliding = false;
+        }
+
+        for (var i = 0; i < props.length; i++) {
+          props[i].z -= curSpeed * dt;
+          if (props[i].z < 1.4) props[i].z += 124;
+        }
+
+        spawnTimer -= dt;
+        if (spawnTimer <= 0) {
+          spawnWave();
+          spawnTimer = Math.max(0.62, 1.38 - distance * 0.0005);
+        }
+
+        for (var e = entities.length - 1; e >= 0; e--) {
+          var en = entities[e];
+          en.z -= curSpeed * dt;
+
+          if (en.z < 1.2) {
+            entities.splice(e, 1);
+            continue;
+          }
+
+          if (en.z > 4.2 && en.z < 6.8 && Math.abs(en.lane - player.x) < 0.56) {
+            if (en.cat === 'item' && !en.taken) {
+              en.taken = true;
+              if (en.type === 'water') {
+                statWater++;
+                hydration = Math.min(100, hydration + 20);
+                score += 25 * combo;
+                if (sugarCrashTimer > 0) {
+                  sugarCrashTimer = 0;
+                  waterWaveTimer = 1;
+                  addFloat('ВОДА ЗНЯЛА ПРОВАЛ!', '#38bdf8');
+                } else {
+                  waterWaveTimer = 0.65;
+                  addFloat('+20% ВОДА', '#38bdf8');
+                }
+                spawnParticles(en.lane, 0.5, '#38bdf8', 12);
+                sfxWater();
+              } else if (en.type === 'healthy') {
+                statHealthy++;
+                energy = Math.min(100, energy + 18);
+                combo = Math.min(5, combo + 1);
+                var pts = (en.sub === 'salmon' ? 50 : 35) * combo;
+                score += pts;
+                balanceTimer = 2.2;
+                addFloat('+' + pts + ' ЕНЕРГІЯ', '#4ade80');
+                spawnParticles(en.lane, 0.5, '#4ade80', 12);
+                sfxHealthy();
+              } else {
+                statSugar++;
+                combo = 1;
+                sugarCrashTimer = 0;
+                sugarRushTimer = 2.0;
+                score += 15;
+                addFloat('ЦУКРОВИЙ СТРИБОК!', '#fb7185');
+                spawnParticles(en.lane, 0.5, '#fb7185', 14);
+                sfxSugar();
+              }
+              entities.splice(e, 1);
+            } else if (en.cat === 'obs' && !en.hit) {
+              var safe = false;
+              if (en.type === 'barrier' && player.y > 0.85) safe = true;
+              if (en.type === 'arch' && player.sliding) safe = true;
+              if (!safe) {
+                en.hit = true;
+                endGame('obstacle');
+                return;
+              }
+            }
+          }
+        }
+
+        for (var pt = particles.length - 1; pt >= 0; pt--) {
+          var prt = particles[pt];
+          prt.x += prt.vx * dt;
+          prt.y += prt.vy * dt;
+          prt.vy -= 12 * dt;
+          prt.life -= dt;
+          if (prt.life <= 0) particles.splice(pt, 1);
+        }
+
+        for (var fl = floats.length - 1; fl >= 0; fl--) {
+          floats[fl].y -= 48 * dt;
+          floats[fl].life -= dt;
+          if (floats[fl].life <= 0) floats.splice(fl, 1);
+        }
+
+        updateHud();
+      }
+
+      function render() {
+        ctx.save();
+        if (shakeTimer > 0) {
+          ctx.translate((Math.random() - 0.5) * 10, (Math.random() - 0.5) * 10);
+        }
+
+        var nightFactor = 0;
+        if (dayTime > 0.62) {
+          nightFactor = Math.min(1, (dayTime - 0.62) / 0.18);
+        } else if (dayTime < 0.08) {
+          nightFactor = 1 - dayTime / 0.08;
+        }
+
+        drawSkyAndGround(nightFactor);
+
+        var drawList = [];
+        for (var i = 0; i < props.length; i++) drawList.push({ z: props[i].z, kind: 'prop', ref: props[i] });
+        for (var j = 0; j < entities.length; j++) drawList.push({ z: entities[j].z, kind: 'ent', ref: entities[j] });
+        drawList.push({ z: 5.5, kind: 'player' });
+
+        drawList.sort(function (a, b) { return b.z - a.z; });
+
+        for (var k = 0; k < drawList.length; k++) {
+          var obj = drawList[k];
+          if (obj.kind === 'prop') drawProp(obj.ref, nightFactor);
+          else if (obj.kind === 'player') drawPlayer();
+          else if (obj.ref.cat === 'obs') drawObstacle(obj.ref);
+          else drawItem(obj.ref);
+        }
+
+        drawEffects();
+        ctx.restore();
+      }
+
+      var lastTs = performance.now();
+      function loop(ts) {
+        var dt = Math.min(0.05, (ts - lastTs) / 1000);
+        lastTs = ts;
+        update(dt);
+        render();
+        requestAnimationFrame(loop);
+      }
+
+      window.onload = function () {
+        resize();
+        lastTs = performance.now();
+        requestAnimationFrame(loop);
+      };
+    })();
+  </script>
+</body>
+</html>
