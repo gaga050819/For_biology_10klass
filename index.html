@@ -23,7 +23,7 @@
     (function () {
       var t = 'light';
       try {
-        var s = window.localStorage.getItem('vn_theme_studio');
+        var s = window.localStorage.getItem('vh_theme');
         if (s === 'dark' || s === 'light') {
           t = s;
         } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
@@ -260,6 +260,23 @@
     }
     .nav-link:hover, .nav-link.active { background-color: var(--aqua-soft); color: var(--aqua); }
 
+    .nav-game-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 14px;
+      margin-left: 6px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 800;
+      background: linear-gradient(135deg, #0ea5e9, #10b981);
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(14, 165, 233, 0.28);
+      transition: transform 0.16s ease, filter 0.16s ease;
+    }
+    .nav-game-pill:hover { filter: brightness(1.07); transform: translateY(-1px); }
+    .nav-game-pill:active { transform: scale(0.96); }
+
     .header-actions { display: flex; align-items: center; gap: 8px; }
 
     .icon-btn {
@@ -318,6 +335,21 @@
       padding: 0 14px; border-radius: 14px; font-weight: 600; font-size: 15px;
     }
     .drawer-link:active, .drawer-link.active { background-color: var(--aqua-soft); color: var(--aqua); }
+
+    .drawer-game-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 48px;
+      margin-top: 8px;
+      padding: 0 16px;
+      border-radius: 16px;
+      font-weight: 800;
+      font-size: 15px;
+      background: linear-gradient(135deg, #0ea5e9, #10b981);
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(14, 165, 233, 0.26);
+    }
 
     .back-top-btn {
       position: fixed;
@@ -415,6 +447,33 @@
       transition: background-color 0.2s ease;
     }
     .btn-ghost:hover { background: rgba(255, 255, 255, 0.18); }
+
+    .btn-game {
+      display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+      min-height: 48px; padding: 0 22px; border-radius: 999px;
+      background: linear-gradient(135deg, #38bdf8, #10b981);
+      color: #041d26; font-weight: 800; font-size: 15px;
+      box-shadow: 0 10px 26px rgba(56, 189, 248, 0.3);
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+    .btn-game:hover { filter: brightness(1.06); }
+    .btn-game:active { transform: scale(0.97); }
+
+    .game-banner {
+      margin-top: 32px;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.18), rgba(74, 222, 128, 0.16));
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(125, 211, 252, 0.34);
+      border-radius: 26px;
+      padding: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      box-shadow: 0 18px 40px -14px rgba(2, 19, 26, 0.45);
+    }
 
     .hero-scene-wrap { display: flex; justify-content: center; }
     .hero-scene-svg { width: 100%; max-width: 520px; height: auto; transition: filter 0.35s ease; }
@@ -658,6 +717,15 @@
         <a href="#plate" class="nav-link">Тарілка</a>
         <a href="#rules" class="nav-link">Ритм дня</a>
         <a href="#summary" class="nav-link">Підсумок</a>
+        <a href="runner_energii.html" class="nav-game-pill">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="2.5" y="6.5" width="19" height="11" rx="5.5" fill="rgba(255,255,255,0.22)" stroke="#ffffff" stroke-width="1.8"/>
+            <path d="M8.5 9.5v5M6 12h5" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>
+            <circle cx="15.5" cy="10.8" r="1.2" fill="#ffffff"/>
+            <circle cx="17.8" cy="13.2" r="1.2" fill="#ffffff"/>
+          </svg>
+          <span>Гра: Раннер</span>
+        </a>
       </nav>
 
       <div class="header-actions">
@@ -712,6 +780,15 @@
     <a href="#plate" class="drawer-link">Здорова тарілка</a>
     <a href="#rules" class="drawer-link">Ритм здорового дня</a>
     <a href="#summary" class="drawer-link">Підсумок</a>
+    <a href="runner_energii.html" class="drawer-game-link">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <rect x="2.5" y="6.5" width="19" height="11" rx="5.5" fill="rgba(255,255,255,0.22)" stroke="#ffffff" stroke-width="1.8"/>
+        <path d="M8.5 9.5v5M6 12h5" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>
+        <circle cx="15.5" cy="10.8" r="1.2" fill="#ffffff"/>
+        <circle cx="17.8" cy="13.2" r="1.2" fill="#ffffff"/>
+      </svg>
+      <span>Гра: Раннер енергії</span>
+    </a>
   </aside>
 
   <button id="backTopBtn" type="button" class="back-top-btn" aria-label="Повернутися на початок сторінки">
@@ -743,8 +820,13 @@
                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14m0 0l-6-6m6 6l6-6"/>
               </svg>
             </a>
+            <a href="runner_energii.html" class="btn-game">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M13 3L6 13h5l-1 8 8-11h-5l0-7z" fill="#041d26"/>
+              </svg>
+              Грати: Раннер енергії
+            </a>
             <a href="#hydration" class="btn-ghost">Калькулятор води</a>
-            <a href="#plate" class="btn-ghost">Конструктор тарілки</a>
           </div>
           <div class="hero-metrics">
             <div class="metric-pill">
@@ -1811,13 +1893,38 @@
           </div>
         </div>
 
-        <div style="text-align:center;margin-top:36px;" class="reveal">
-          <a href="#hero" class="btn-primary">
-            Повернутися на початок
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 19V5m0 0l-6 6m6-6l6 6"/>
+        <div class="game-banner reveal">
+          <div style="display:flex;align-items:center;gap:18px;max-width:640px;">
+            <svg width="68" height="68" viewBox="0 0 68 68" fill="none" style="flex-shrink:0;" aria-hidden="true">
+              <defs>
+                <linearGradient id="gbDrop" x1="14" y1="8" x2="54" y2="60" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#7dd3fc"/><stop offset="0.55" stop-color="#0ea5e9"/><stop offset="1" stop-color="#10b981"/>
+                </linearGradient>
+              </defs>
+              <rect width="68" height="68" rx="20" fill="rgba(255,255,255,0.12)" stroke="rgba(125,211,252,0.4)"/>
+              <path d="M34 11 C34 11 19 28 19 39 C19 47.3 25.7 54 34 54 C42.3 54 49 47.3 49 39 C49 28 34 11 34 11 Z" fill="url(#gbDrop)"/>
+              <path d="M36 24 L27 38 H34 L32 49 L41 35 H34 Z" fill="#fef08a"/>
             </svg>
-          </a>
+            <div>
+              <span class="glass-pill" style="padding:4px 11px;font-size:11px;">Інтерактивна міні-гра</span>
+              <h3 style="font-size:clamp(1.2rem,2.5vw,1.5rem);font-weight:800;margin-top:8px;">Перевір енергію на практиці — Раннер енергії</h3>
+              <p style="font-size:14px;color:rgba(226,241,246,0.86);margin-top:4px;">Збирай чисту воду та корисну їжу, уникай швидкого цукру й утримуй максимальний заряд енергії.</p>
+            </div>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;">
+            <a href="runner_energii.html" class="btn-game">
+              Перейти до гри
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m0 0l-6-6m6 6l-6 6"/>
+              </svg>
+            </a>
+            <a href="#hero" class="btn-ghost">
+              Повернутися на початок
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 19V5m0 0l-6 6m6-6l6 6"/>
+              </svg>
+            </a>
+          </div>
         </div>
       </div>
     </section>
@@ -1838,7 +1945,7 @@
         themeBtn.addEventListener('click', function () {
           var isDark = !document.documentElement.classList.contains('dark');
           document.documentElement.classList.toggle('dark', isDark);
-          store.set('vn_theme_studio', isDark ? 'dark' : 'light');
+          store.set('vh_theme', isDark ? 'dark' : 'light');
           if (metaTheme) metaTheme.setAttribute('content', isDark ? '#06151c' : '#0b3b49');
         });
       }
