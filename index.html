@@ -1589,4 +1589,1054 @@
               </div>
 
               <div class="card-soft" style="padding:14px 16px;">
-                <div style="
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                  <span style="font-size:14px;color:var(--text-sec);">Добова норма:</span>
+                  <strong style="font-size:1.4rem;color:var(--text-main);"><span id="normLiters">2.0</span> л</strong>
+                </div>
+                <p style="font-size:12.5px;color:var(--text-mut);margin-top:4px;">
+                  Орієнтовно <strong id="normGlasses" style="color:var(--aqua);">8</strong> склянок по 250 мл.
+                </p>
+              </div>
+            </div>
+
+            <!-- Анімована SVG-пляшка -->
+            <div style="text-align:center;">
+              <div class="bottle-wrap">
+                <svg width="150" height="215" viewBox="0 0 140 200" aria-label="Рівень випитої води у пляшці">
+                  <defs>
+                    <clipPath id="bClip">
+                      <path d="M52 24h36v18l18 22v110a16 16 0 01-16 16H50a16 16 0 01-16-16V64l18-22V24z"/>
+                    </clipPath>
+                    <linearGradient id="bLiquid" x1="0" y1="0" x2="0" y2="1">
+                      <stop stop-color="#38bdf8"/><stop offset="1" stop-color="#0284c7"/>
+                    </linearGradient>
+                  </defs>
+                  <path d="M52 24h36v18l18 22v110a16 16 0 01-16 16H50a16 16 0 01-16-16V64l18-22V24z" fill="var(--bg-soft)"/>
+                  <g clip-path="url(#bClip)">
+                    <g id="bottleLevel" style="transform:translateY(170px);transition:transform 0.55s cubic-bezier(0.22,1,0.36,1);">
+                      <path class="wave-path" d="M0 10 Q 35 0, 70 10 T 140 10 T 210 10 T 280 10 V 210 H 0 Z" fill="url(#bLiquid)" fill-opacity="0.9"/>
+                      <circle class="bubble-1" cx="55" cy="58" r="3.2" fill="#e0f2fe"/>
+                      <circle class="bubble-2" cx="84" cy="72" r="2.5" fill="#e0f2fe"/>
+                      <circle class="bubble-3" cx="68" cy="86" r="2.2" fill="#e0f2fe"/>
+                    </g>
+                  </g>
+                  <path d="M52 24h36v18l18 22v110a16 16 0 01-16 16H50a16 16 0 01-16-16V64l18-22V24z" fill="none" stroke="var(--aqua)" stroke-width="3"/>
+                  <rect x="48" y="13" width="44" height="11" rx="4" fill="var(--aqua)"/>
+                  <path d="M44 74v84" stroke="#ffffff" stroke-opacity="0.45" stroke-width="3.5" stroke-linecap="round"/>
+                </svg>
+                <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding-top:24px;pointer-events:none;">
+                  <span id="waterPct" style="font-size:1.5rem;font-weight:800;color:var(--text-main);">0%</span>
+                </div>
+              </div>
+              <div id="waterMlStatus" style="font-size:13px;font-weight:700;color:var(--text-sec);margin-top:4px;">0 / 2000 мл</div>
+            </div>
+
+            <!-- Погодинний графік пиття -->
+            <div class="card-soft" style="padding:16px;">
+              <div style="font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:0.05em;color:var(--aqua);">
+                Погодинний графік пиття
+              </div>
+              <p style="font-size:12.5px;color:var(--text-sec);margin-top:4px;">Орієнтовний розподіл твоєї норми протягом дня:</p>
+              <div id="scheduleGrid" class="schedule-list"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Аналізатор напоїв (1 напій / Порівняти 2) -->
+        <div class="card pad-card reveal" style="margin-top:24px;">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px;">
+            <div>
+              <span class="badge badge-emerald">Аналізатор напоїв</span>
+              <h3 style="font-size:1.3rem;font-weight:800;margin-top:8px;">Індекс гідратації та вміст цукру</h3>
+            </div>
+            <div class="seg-group" style="grid-template-columns:repeat(2,1fr);width:auto;min-width:240px;">
+              <button type="button" id="drinkModeOne" class="seg-btn active">Огляд одного</button>
+              <button type="button" id="drinkModeTwo" class="seg-btn">Порівняти 2</button>
+            </div>
+          </div>
+
+          <div id="drinkTabs" class="scroll-tabs" aria-label="Список напоїв"></div>
+
+          <div id="drinkCompareHint" style="display:none;font-size:13px;color:var(--aqua);font-weight:600;margin:6px 0 12px;">
+            Обери 2 будь-які напої вище, щоб порівняти їх поруч.
+          </div>
+
+          <div id="drinkDisplay" class="grid-2" style="margin-top:14px;"></div>
+        </div>
+
+        <!-- 3 золоті правила -->
+        <div class="golden-bar reveal">
+          <div>
+            <span style="font-size:12px;font-weight:800;color:#4ade80;letter-spacing:0.08em;">01 • РІВНОМІРНІСТЬ</span>
+            <h4 style="font-size:1.05rem;font-weight:800;margin-top:4px;">Пийте рівномірно</h4>
+            <p style="font-size:13.5px;color:rgba(226,241,246,0.82);margin-top:4px;">Невеликими порціями протягом усього дня, а не великим об’ємом за раз.</p>
+          </div>
+          <div>
+            <span style="font-size:12px;font-weight:800;color:#38bdf8;letter-spacing:0.08em;">02 • ПРОФІЛАКТИКА</span>
+            <h4 style="font-size:1.05rem;font-weight:800;margin-top:4px;">Не чекайте спраги</h4>
+            <p style="font-size:13.5px;color:rgba(226,241,246,0.82);margin-top:4px;">Сильна спрага — це вже сигнал організму про початкове зневоднення.</p>
+          </div>
+          <div>
+            <span style="font-size:12px;font-weight:800;color:#fbbf24;letter-spacing:0.08em;">03 • АДАПТАЦІЯ</span>
+            <h4 style="font-size:1.05rem;font-weight:800;margin-top:4px;">Враховуйте активність</h4>
+            <p style="font-size:13.5px;color:rgba(226,241,246,0.82);margin-top:4px;">У спеку, під час спорту чи активного навчання потреба у воді зростає.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- РОЗДІЛ 4: БАЛАНС ПОЖИВНИХ РЕЧОВИН + РОЗУМНА ЗАМІНА ПЕРЕКУСУ         -->
+    <!-- =================================================================== -->
+    <section id="nutrients" class="section section-alt">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="badge badge-emerald">Раціональне харчування</span>
+          <h2 class="section-title">Баланс основних поживних речовин</h2>
+          <p class="section-sub">Натисни на продукт, щоб побачити його роль у раціоні та профіль БЖВ.</p>
+        </div>
+
+        <div class="grid-3">
+          <!-- Білки -->
+          <div class="card pad-card reveal">
+            <div class="ico-box" style="background:var(--aqua-soft);color:var(--aqua);margin-bottom:16px;">
+              <svg width="32" height="32" viewBox="0 0 36 36" fill="none">
+                <ellipse cx="15" cy="19" rx="8.5" ry="11" fill="currentColor"/>
+                <circle cx="15" cy="21" r="4" fill="#ffffff"/>
+                <ellipse cx="26" cy="13" rx="5" ry="6.5" fill="#38bdf8"/>
+              </svg>
+            </div>
+            <h3 style="font-size:1.25rem;font-weight:800;">Білки</h3>
+            <p style="color:var(--aqua);font-weight:700;font-size:13.5px;margin:4px 0 8px;">Ріст і відновлення</p>
+            <p style="color:var(--text-sec);font-size:14px;">«Будівельний матеріал» для м’язів, клітин, ферментів та антитіл імунітету.</p>
+            <div class="chip-wrap">
+              <button type="button" class="food-chip active" data-food="fish">Риба</button>
+              <button type="button" class="food-chip" data-food="meat">М’ясо</button>
+              <button type="button" class="food-chip" data-food="eggs">Яйця</button>
+              <button type="button" class="food-chip" data-food="beans">Бобові</button>
+              <button type="button" class="food-chip" data-food="dairy">Кисломолочні</button>
+            </div>
+          </div>
+
+          <!-- Складні вуглеводи -->
+          <div class="card pad-card reveal">
+            <div class="ico-box" style="background:var(--emerald-soft);color:var(--emerald);margin-bottom:16px;">
+              <svg width="32" height="32" viewBox="0 0 36 36" fill="none">
+                <path d="M18 6v24" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                <ellipse cx="12.5" cy="12" rx="3.5" ry="2.2" transform="rotate(-30 12.5 12)" fill="currentColor"/>
+                <ellipse cx="23.5" cy="12" rx="3.5" ry="2.2" transform="rotate(30 23.5 12)" fill="currentColor"/>
+                <ellipse cx="12.5" cy="19" rx="3.5" ry="2.2" transform="rotate(-30 12.5 19)" fill="currentColor"/>
+                <ellipse cx="23.5" cy="19" rx="3.5" ry="2.2" transform="rotate(30 23.5 19)" fill="currentColor"/>
+              </svg>
+            </div>
+            <h3 style="font-size:1.25rem;font-weight:800;">Складні вуглеводи</h3>
+            <p style="color:var(--emerald);font-weight:700;font-size:13.5px;margin:4px 0 8px;">Тривала енергія</p>
+            <p style="color:var(--text-sec);font-size:14px;">Забезпечують стабільний рівень енергії без різких перепадів цукру та втоми.</p>
+            <div class="chip-wrap">
+              <button type="button" class="food-chip" data-food="buckwheat">Гречка</button>
+              <button type="button" class="food-chip" data-food="oats">Вівсянка</button>
+              <button type="button" class="food-chip" data-food="veg">Овочі</button>
+              <button type="button" class="food-chip" data-food="bread">Цільнозерн. хліб</button>
+            </div>
+          </div>
+
+          <!-- Корисні жири -->
+          <div class="card pad-card reveal">
+            <div class="ico-box" style="background:var(--honey-soft);color:var(--honey);margin-bottom:16px;">
+              <svg width="32" height="32" viewBox="0 0 36 36" fill="none">
+                <path d="M18 5C18 5 9 15 9 22C9 27 13 31 18 31C23 31 27 27 27 22C27 15 18 5 18 5Z" fill="currentColor"/>
+                <circle cx="18" cy="22" r="5" fill="#fef3c7"/>
+                <circle cx="18" cy="22" r="2.5" fill="#d97706"/>
+              </svg>
+            </div>
+            <h3 style="font-size:1.25rem;font-weight:800;">Корисні жири</h3>
+            <p style="color:var(--honey);font-weight:700;font-size:13.5px;margin:4px 0 8px;">Мозок і нервова система</p>
+            <p style="color:var(--text-sec);font-size:14px;">Потрібні для роботи мозку, гормонального балансу та засвоєння вітамінів A, D, E, K.</p>
+            <div class="chip-wrap">
+              <button type="button" class="food-chip" data-food="nuts">Горіхи</button>
+              <button type="button" class="food-chip" data-food="seeds">Насіння</button>
+              <button type="button" class="food-chip" data-food="avocado">Авокадо</button>
+              <button type="button" class="food-chip" data-food="olive">Оливкова олія</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Панель обраного продукту -->
+        <div class="card pad-card reveal" style="margin-top:20px;">
+          <div class="grid-2" style="align-items:center;">
+            <div>
+              <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;">
+                <h3 id="foodName" style="font-size:1.2rem;font-weight:800;">Риба</h3>
+                <span id="foodRole" class="badge badge-aqua">Білки + Омега-3</span>
+              </div>
+              <p id="foodTip" style="font-size:14.5px;color:var(--text-sec);margin-top:8px;">
+                Легкозасвоюваний білок та корисні жирні кислоти для серця, судин і концентрації.
+              </p>
+              <p id="foodTime" style="font-size:12.5px;font-weight:700;color:var(--text-mut);margin-top:6px;">
+                Найкращий час: обід або легка вечеря
+              </p>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center;">
+              <div class="card-soft" style="padding:12px;">
+                <span style="font-size:11px;font-weight:700;color:var(--text-mut);">БІЛКИ</span>
+                <div class="bar-track"><div id="foodBarP" class="bar-fill" style="width:85%;background:var(--aqua);"></div></div>
+              </div>
+              <div class="card-soft" style="padding:12px;">
+                <span style="font-size:11px;font-weight:700;color:var(--text-mut);">ВУГЛЕВОДИ</span>
+                <div class="bar-track"><div id="foodBarC" class="bar-fill" style="width:10%;background:var(--emerald);"></div></div>
+              </div>
+              <div class="card-soft" style="padding:12px;">
+                <span style="font-size:11px;font-weight:700;color:var(--text-mut);">ЖИРИ</span>
+                <div class="bar-track"><div id="foodBarF" class="bar-fill" style="width:55%;background:var(--honey);"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Розумна заміна перекусу + SVG-графік енергії на 3 години -->
+        <div class="card pad-card reveal" style="margin-top:24px;">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px;">
+            <div>
+              <span class="badge badge-honey">Інтерактивне порівняння</span>
+              <h3 style="font-size:1.3rem;font-weight:800;margin-top:8px;">Розумна заміна перекусу</h3>
+              <p style="font-size:14px;color:var(--text-sec);margin-top:4px;">Як змінюється рівень енергії протягом 3 годин після різних перекусів</p>
+            </div>
+            <div class="seg-group" id="snackGroup" style="width:auto;min-width:260px;">
+              <button type="button" class="seg-btn active" data-snack="0">Шоколадка</button>
+              <button type="button" class="seg-btn" data-snack="1">Булочка</button>
+              <button type="button" class="seg-btn" data-snack="2">Чіпси</button>
+            </div>
+          </div>
+
+          <div class="grid-2" style="align-items:center;">
+            <div style="display:flex;flex-direction:column;gap:12px;">
+              <div class="card-soft" style="padding:14px 16px;border-left:4px solid var(--coral);">
+                <div style="font-size:11px;font-weight:800;color:var(--coral);text-transform:uppercase;">Швидкий цукор / трансжири</div>
+                <div id="snackBadTitle" style="font-weight:800;font-size:15px;margin-top:2px;">Солодкий батончик</div>
+                <p id="snackBadDesc" style="font-size:13.5px;color:var(--text-sec);margin-top:4px;">Різкий стрибок глюкози на 30 хв, а потім швидкий спад сил і повернення голоду.</p>
+              </div>
+              <div class="card-soft" style="padding:14px 16px;border-left:4px solid var(--emerald);">
+                <div style="font-size:11px;font-weight:800;color:var(--emerald);text-transform:uppercase;">Розумна заміна</div>
+                <div id="snackGoodTitle" style="font-weight:800;font-size:15px;margin-top:2px;">Яблуко + жменя горіхів + вода</div>
+                <p id="snackGoodDesc" style="font-size:13.5px;color:var(--text-sec);margin-top:4px;">Клітковина та корисні жири забезпечують рівну енергію на 2,5–3 години без втоми.</p>
+              </div>
+            </div>
+
+            <div class="card-soft" style="padding:16px;">
+              <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;margin-bottom:8px;">
+                <span style="color:var(--emerald);">— Збалансований перекус</span>
+                <span style="color:var(--coral);">--- Швидкий перекус</span>
+              </div>
+              <svg width="100%" viewBox="0 0 360 155" aria-label="Графік рівня енергії протягом 3 годин">
+                <line x1="30" y1="20" x2="340" y2="20" stroke="var(--border)" stroke-dasharray="4 4"/>
+                <line x1="30" y1="70" x2="340" y2="70" stroke="var(--border)" stroke-dasharray="4 4"/>
+                <line x1="30" y1="120" x2="340" y2="120" stroke="var(--border)"/>
+                <path id="curveBad" d="M30 95 C 70 15, 110 18, 150 92 C 195 132, 260 124, 340 122" fill="none" stroke="var(--coral)" stroke-width="3" stroke-dasharray="6 4"/>
+                <path id="curveGood" d="M30 95 C 90 50, 175 44, 250 52 C 295 57, 320 66, 340 72" fill="none" stroke="var(--emerald)" stroke-width="3.5" stroke-linecap="round"/>
+                <text x="30" y="142" fill="var(--text-mut)" font-size="11" font-weight="600">0 год</text>
+                <text x="128" y="142" fill="var(--text-mut)" font-size="11" font-weight="600">1 год</text>
+                <text x="228" y="142" fill="var(--text-mut)" font-size="11" font-weight="600">2 год</text>
+                <text x="312" y="142" fill="var(--text-mut)" font-size="11" font-weight="600">3 год</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- РОЗДІЛ 5: ПРАВИЛО ТА КОНСТРУКТОР «ЗДОРОВОЇ ТАРІЛКИ»                 -->
+    <!-- =================================================================== -->
+    <section id="plate" class="section section-main">
+      <div class="container">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:32px;" class="reveal">
+          <div style="max-width:600px;">
+            <span class="badge badge-emerald">Практичний орієнтир</span>
+            <h2 class="section-title">Правило «здорової тарілки»</h2>
+          </div>
+          <div class="seg-group" style="grid-template-columns:repeat(2,1fr);width:auto;min-width:280px;">
+            <button type="button" id="plateTabInfo" class="seg-btn active">Огляд пропорцій</button>
+            <button type="button" id="plateTabBuild" class="seg-btn">Збери тарілку</button>
+          </div>
+        </div>
+
+        <div class="plate-grid">
+          <!-- Інтерактивна SVG-тарілка -->
+          <div class="reveal" style="display:flex;justify-content:center;">
+            <svg width="100%" style="max-width:420px;" viewBox="0 0 430 400" aria-label="Інтерактивна здорова тарілка">
+              <defs>
+                <linearGradient id="plVeg" x1="45" y1="60" x2="195" y2="350" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#22c55e"/><stop offset="1" stop-color="#15803d"/>
+                </linearGradient>
+                <linearGradient id="plProt" x1="200" y1="55" x2="345" y2="200" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#0ea5e9"/><stop offset="1" stop-color="#0369a1"/>
+                </linearGradient>
+                <linearGradient id="plCarb" x1="200" y1="210" x2="345" y2="355" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#f59e0b"/><stop offset="1" stop-color="#b45309"/>
+                </linearGradient>
+              </defs>
+
+              <circle cx="195" cy="205" r="174" fill="var(--plate-rim)" stroke="var(--plate-stroke)" stroke-width="3.5"/>
+              <circle cx="195" cy="205" r="158" fill="var(--plate-inner)" stroke="var(--plate-stroke)" stroke-width="1.5"/>
+
+              <!-- 50% Овочі -->
+              <g class="plate-sector active" data-sector="veg" tabindex="0" role="button" aria-label="50% Овочі, зелень та фрукти">
+                <path d="M191 55 A150 150 0 0 0 191 355 Z" fill="url(#plVeg)"/>
+                <g id="plateIcoVeg" opacity="0.9">
+                  <circle cx="110" cy="126" r="12" fill="#ef4444"/>
+                  <path d="M110 114l3-5M110 114l-3-4" stroke="#dcfce7" stroke-width="2" stroke-linecap="round"/>
+                  <path d="M138 116c0-9 8-14 16-14-1 9-7 15-16 14z" fill="#86efac"/>
+                </g>
+                <text x="122" y="192" text-anchor="middle" fill="#ffffff" font-weight="800" font-size="26">50%</text>
+                <text x="122" y="216" text-anchor="middle" fill="#dcfce7" font-weight="600" font-size="13">Овочі, зелень</text>
+                <text x="122" y="233" text-anchor="middle" fill="#dcfce7" font-weight="600" font-size="13">та фрукти</text>
+                <text id="plateTxtVeg" x="122" y="268" text-anchor="middle" fill="#ffffff" font-weight="700" font-size="12"></text>
+              </g>
+
+              <!-- 25% Білки -->
+              <g class="plate-sector" data-sector="protein" tabindex="0" role="button" aria-label="25% Білки">
+                <path d="M199 55 A150 150 0 0 1 345 201 L199 201 Z" fill="url(#plProt)"/>
+                <g id="plateIcoProt" opacity="0.85">
+                  <ellipse cx="264" cy="96" rx="16" ry="8" fill="#e0f2fe" fill-opacity="0.4"/>
+                </g>
+                <text x="256" y="142" text-anchor="middle" fill="#ffffff" font-weight="800" font-size="24">25%</text>
+                <text x="256" y="164" text-anchor="middle" fill="#e0f2fe" font-weight="600" font-size="13">Білки</text>
+                <text id="plateTxtProt" x="256" y="186" text-anchor="middle" fill="#ffffff" font-weight="700" font-size="11.5"></text>
+              </g>
+
+              <!-- 25% Складні вуглеводи -->
+              <g class="plate-sector" data-sector="carbs" tabindex="0" role="button" aria-label="25% Складні вуглеводи">
+                <path d="M199 209 L345 209 A150 150 0 0 1 199 355 Z" fill="url(#plCarb)"/>
+                <text x="256" y="264" text-anchor="middle" fill="#ffffff" font-weight="800" font-size="24">25%</text>
+                <text x="256" y="286" text-anchor="middle" fill="#fef3c7" font-weight="600" font-size="13">Складні</text>
+                <text x="256" y="302" text-anchor="middle" fill="#fef3c7" font-weight="600" font-size="13">вуглеводи</text>
+                <text id="plateTxtCarb" x="256" y="326" text-anchor="middle" fill="#ffffff" font-weight="700" font-size="11.5"></text>
+              </g>
+
+              <circle cx="195" cy="205" r="14" fill="var(--plate-rim)"/>
+
+              <!-- Склянка води -->
+              <g class="plate-sector" data-sector="water" tabindex="0" role="button" aria-label="Склянка чистої води">
+                <circle cx="368" cy="64" r="46" fill="var(--plate-rim)" stroke="#7dd3fc" stroke-width="3"/>
+                <circle cx="368" cy="64" r="38" fill="#0284c7"/>
+                <path d="M368 40C368 40 359 51 359 57C359 62 363 66 368 66C373 66 377 62 377 57C377 51 368 40 368 40Z" fill="#e0f2fe"/>
+                <text id="plateTxtDrink" x="368" y="84" text-anchor="middle" fill="#ffffff" font-weight="800" font-size="10.5">ВОДА</text>
+              </g>
+            </svg>
+          </div>
+
+          <!-- Режим 1: Огляд пропорцій -->
+          <div id="plateInfoPanel" style="display:flex;flex-direction:column;gap:12px;" class="reveal">
+            <div class="plate-info-card active" data-sector-card="veg">
+              <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;">
+                <span class="badge badge-emerald">50%</span>
+                <h3 style="font-size:1.05rem;font-weight:800;">Овочі, зелень і фрукти</h3>
+              </div>
+              <p style="font-size:14px;color:var(--text-sec);">Джерело вітамінів, мінералів, антиоксидантів і клітковини для здорового травлення.</p>
+            </div>
+
+            <div class="plate-info-card" data-sector-card="protein">
+              <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;">
+                <span class="badge badge-aqua">25%</span>
+                <h3 style="font-size:1.05rem;font-weight:800;">Білкові продукти</h3>
+              </div>
+              <p style="font-size:14px;color:var(--text-sec);">Риба, птиця, яйця, квасоля, сочевиця або горіхи. Дають тривалу ситість і підтримують м’язи.</p>
+            </div>
+
+            <div class="plate-info-card" data-sector-card="carbs">
+              <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;">
+                <span class="badge badge-honey">25%</span>
+                <h3 style="font-size:1.05rem;font-weight:800;">Складні вуглеводи</h3>
+              </div>
+              <p style="font-size:14px;color:var(--text-sec);">Цільнозернові крупи, макарони з твердих сортів, цільнозерновий хліб — надійна енергія.</p>
+            </div>
+
+            <div class="plate-info-card" data-sector-card="water">
+              <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;">
+                <span class="badge badge-aqua">Вода</span>
+                <h3 style="font-size:1.05rem;font-weight:800;">Склянка чистої води поруч</h3>
+              </div>
+              <p style="font-size:14px;color:var(--text-sec);">Доповнюй кожен прийом їжі чистою водою або несолодким чаєм замість солодких напоїв.</p>
+            </div>
+          </div>
+
+          <!-- Режим 2: Конструктор тарілки -->
+          <div id="plateBuildPanel" class="card pad-card" style="display:none;">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;">
+              <div>
+                <h3 style="font-size:1.15rem;font-weight:800;">Збери свою тарілку</h3>
+                <p style="font-size:13px;color:var(--text-sec);">Оцінка балансу: <strong id="buildScore" style="color:var(--aqua);">0%</strong></p>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:6px;">
+                <button type="button" class="action-pill card-soft preset-btn" data-preset="breakfast" style="min-height:36px;padding:0 12px;font-size:12px;">Сніданок</button>
+                <button type="button" class="action-pill card-soft preset-btn" data-preset="lunch" style="min-height:36px;padding:0 12px;font-size:12px;">Обід</button>
+                <button type="button" class="action-pill card-soft preset-btn" data-preset="dinner" style="min-height:36px;padding:0 12px;font-size:12px;">Вечеря</button>
+                <button type="button" id="clearBuildBtn" class="action-pill card-soft" style="min-height:36px;padding:0 12px;font-size:12px;color:var(--text-sec);">Очистити</button>
+              </div>
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:14px;">
+              <div>
+                <span style="font-size:12px;font-weight:800;color:var(--emerald);text-transform:uppercase;">1. Овочі та фрукти (50%)</span>
+                <div class="chip-wrap" style="margin-top:6px;">
+                  <button type="button" class="builder-opt" data-cat="veg" data-val="Салат із зеленню">Салат із зеленню</button>
+                  <button type="button" class="builder-opt" data-cat="veg" data-val="Броколі й перець">Броколі й перець</button>
+                  <button type="button" class="builder-opt" data-cat="veg" data-val="Ягоди та огірок">Ягоди та огірок</button>
+                </div>
+              </div>
+
+              <div>
+                <span style="font-size:12px;font-weight:800;color:var(--aqua);text-transform:uppercase;">2. Білки (25%)</span>
+                <div class="chip-wrap" style="margin-top:6px;">
+                  <button type="button" class="builder-opt" data-cat="protein" data-val="Запечена риба">Запечена риба</button>
+                  <button type="button" class="builder-opt" data-cat="protein" data-val="Омлет / яйця">Омлет / яйця</button>
+                  <button type="button" class="builder-opt" data-cat="protein" data-val="Сочевиця / філе">Сочевиця / філе</button>
+                </div>
+              </div>
+
+              <div>
+                <span style="font-size:12px;font-weight:800;color:var(--honey);text-transform:uppercase;">3. Складні вуглеводи (25%)</span>
+                <div class="chip-wrap" style="margin-top:6px;">
+                  <button type="button" class="builder-opt" data-cat="carbs" data-val="Гречка">Гречка</button>
+                  <button type="button" class="builder-opt" data-cat="carbs" data-val="Вівсянка / кіноа">Вівсянка / кіноа</button>
+                  <button type="button" class="builder-opt" data-cat="carbs" data-val="Цільнозерн. хліб">Цільнозерн. хліб</button>
+                </div>
+              </div>
+
+              <div>
+                <span style="font-size:12px;font-weight:800;color:var(--aqua);text-transform:uppercase;">4. Напій поруч</span>
+                <div class="chip-wrap" style="margin-top:6px;">
+                  <button type="button" class="builder-opt" data-cat="drink" data-val="ВОДА" data-good="1">Чиста вода</button>
+                  <button type="button" class="builder-opt" data-cat="drink" data-val="ЧАЙ" data-good="1">Трав’яний чай</button>
+                  <button type="button" class="builder-opt" data-cat="drink" data-val="ГАЗОВ." data-good="0">Солодка газованка</button>
+                </div>
+              </div>
+
+              <div id="buildFeedback" class="card-soft" style="padding:14px;font-size:14px;font-weight:600;color:var(--text-main);">
+                Обери продукти або натисни готовий пресет (Сніданок, Обід, Вечеря).
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- РОЗДІЛ 6: РЕЖИМ І ПОМІРНІСТЬ + РИТМ ЗДОРОВОГО ДНЯ (БЕЗ ЧЕКЛІСТА)    -->
+    <!-- =================================================================== -->
+    <section id="rules" class="section section-alt">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="badge badge-emerald">Режим і помірність</span>
+          <h2 class="section-title">Щоденні правила здорового харчування</h2>
+        </div>
+
+        <div class="grid-2">
+          <article class="card pad-card reveal" style="display:flex;gap:16px;align-items:flex-start;">
+            <div class="ico-box" style="background:var(--aqua-soft);color:var(--aqua);flex-shrink:0;">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" d="M12 7v5l3 2"/></svg>
+            </div>
+            <div>
+              <span style="font-size:12px;font-weight:800;color:var(--aqua);letter-spacing:0.06em;">01 • РИТМ</span>
+              <h3 style="font-size:1.15rem;font-weight:800;margin-top:2px;">Регулярність прийомів їжі</h3>
+              <p style="font-size:14px;color:var(--text-sec);margin-top:6px;">Харчування в один і той самий час налаштовує стабільний обмін речовин і допомагає уникати різкого голоду.</p>
+            </div>
+          </article>
+
+          <article class="card pad-card reveal" style="display:flex;gap:16px;align-items:flex-start;">
+            <div class="ico-box" style="background:var(--honey-soft);color:var(--honey);flex-shrink:0;">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" d="M12 3v2m6.36 1.64l-1.41 1.41M21 12h-2M4 12H2m3.64-5.36l1.41 1.41M7 17h10a5 5 0 00-10 0z"/></svg>
+            </div>
+            <div>
+              <span style="font-size:12px;font-weight:800;color:var(--honey);letter-spacing:0.06em;">02 • РАНКОВИЙ СТАРТ</span>
+              <h3 style="font-size:1.15rem;font-weight:800;margin-top:2px;">Повноцінний сніданок</h3>
+              <p style="font-size:14px;color:var(--text-sec);margin-top:6px;">Запускає організм зранку, забезпечує енергією для навчання чи роботи та запобігає переїданню ввечері.</p>
+            </div>
+          </article>
+
+          <article class="card pad-card reveal" style="display:flex;gap:16px;align-items:flex-start;">
+            <div class="ico-box" style="background:var(--emerald-soft);color:var(--emerald);flex-shrink:0;">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v18m-7-4h14M6 7l-3 6h6L6 7zm12 0l-3 6h6l-3-6z"/></svg>
+            </div>
+            <div>
+              <span style="font-size:12px;font-weight:800;color:var(--emerald);letter-spacing:0.06em;">03 • БАЛАНС</span>
+              <h3 style="font-size:1.15rem;font-weight:800;margin-top:2px;">Помірні порції без крайнощів</h3>
+              <p style="font-size:14px;color:var(--text-sec);margin-top:6px;">Раціональне харчування — це не жорсткі дієти. Варто уникати як тривалого голодування, так і важкої їжі перед сном.</p>
+            </div>
+          </article>
+
+          <article class="card pad-card reveal" style="display:flex;gap:16px;align-items:flex-start;">
+            <div class="ico-box" style="background:var(--coral-soft);color:var(--coral);flex-shrink:0;">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" d="M6.5 6.5l11 11"/></svg>
+            </div>
+            <div>
+              <span style="font-size:12px;font-weight:800;color:var(--coral);letter-spacing:0.06em;">04 • ЯКІСТЬ</span>
+              <h3 style="font-size:1.15rem;font-weight:800;margin-top:2px;">Менше зайвого в раціоні</h3>
+              <p style="font-size:14px;color:var(--text-sec);margin-top:6px;">Обмежуй надмірну кількість цукру, солі, фастфуду, трансжирів та ультраперероблених продуктів.</p>
+            </div>
+          </article>
+        </div>
+
+        <!-- Інтерактивна шкала «Ритм здорового дня» -->
+        <div class="card pad-card reveal" style="margin-top:26px;">
+          <span class="badge badge-aqua">Інтерактивний розклад</span>
+          <h3 style="font-size:1.3rem;font-weight:800;margin-top:8px;">Ритм здорового дня</h3>
+          <p style="font-size:14px;color:var(--text-sec);margin:4px 0 16px;">Обери час доби, щоб переглянути рекомендації щодо їжі та води</p>
+
+          <div class="scroll-tabs" id="dayTabs" aria-label="Часові етапи дня">
+            <button type="button" class="time-tab active" data-time="0">
+              <div style="font-size:12px;font-weight:800;color:var(--aqua);">07:30</div>
+              <div style="font-size:14px;font-weight:700;color:var(--text-main);">Ранок</div>
+            </button>
+            <button type="button" class="time-tab" data-time="1">
+              <div style="font-size:12px;font-weight:800;color:var(--aqua);">13:00</div>
+              <div style="font-size:14px;font-weight:700;color:var(--text-main);">Обід</div>
+            </button>
+            <button type="button" class="time-tab" data-time="2">
+              <div style="font-size:12px;font-weight:800;color:var(--aqua);">16:30</div>
+              <div style="font-size:14px;font-weight:700;color:var(--text-main);">Перекус</div>
+            </button>
+            <button type="button" class="time-tab" data-time="3">
+              <div style="font-size:12px;font-weight:800;color:var(--aqua);">19:00</div>
+              <div style="font-size:14px;font-weight:700;color:var(--text-main);">Вечеря</div>
+            </button>
+            <button type="button" class="time-tab" data-time="4">
+              <div style="font-size:12px;font-weight:800;color:var(--aqua);">21:30</div>
+              <div style="font-size:14px;font-weight:700;color:var(--text-main);">Перед сном</div>
+            </button>
+          </div>
+
+          <div class="grid-2" style="margin-top:16px;">
+            <div class="card-soft" style="padding:16px;">
+              <div style="font-size:12px;font-weight:800;color:var(--emerald);text-transform:uppercase;">Рекомендація щодо їжі</div>
+              <p id="dayFood" style="font-size:14.5px;color:var(--text-main);margin-top:6px;">
+                Повноцінний сніданок: цільнозернова вівсянка або яйця, порція овочів чи ягід та корисні жири.
+              </p>
+            </div>
+            <div class="card-soft" style="padding:16px;">
+              <div style="font-size:12px;font-weight:800;color:var(--aqua);text-transform:uppercase;">Рекомендація щодо води</div>
+              <p id="dayWater" style="font-size:14.5px;color:var(--text-main);margin-top:6px;">
+                Випий 1 склянку (250 мл) чистої води кімнатної температури одразу після пробудження.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- РОЗДІЛ 7: ПІДСУМОК (БЕЗ БЛОКУ «ВАШ ПІДСУМОК ДНЯ»)                   -->
+    <!-- =================================================================== -->
+    <section id="summary" class="summary-section">
+      <div class="container">
+        <div class="reveal" style="text-align:center;max-width:780px;margin:0 auto 36px;">
+          <span class="glass-pill">Підсумок</span>
+          <h2 style="font-size:clamp(1.8rem,4vw,2.7rem);font-weight:800;margin-top:14px;line-height:1.15;">
+            Вода і харчування працюють у парі
+          </h2>
+          <div class="summary-glass" style="margin-top:20px;">
+            <p style="font-size:clamp(0.98rem,2vw,1.15rem);color:rgba(232,245,248,0.92);">
+              Без достатньої кількості води організм не може повноцінно засвоювати поживні речовини, а без збалансованого раціону — отримувати енергію для росту й захисту від хвороб.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid-3 reveal">
+          <div class="summary-glass" style="text-align:center;">
+            <div class="ico-box" style="margin:0 auto 14px;background:rgba(74,222,128,0.16);color:#4ade80;">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l7 4v5c0 5-3.5 8.5-7 9-3.5-.5-7-4-7-9V7l7-4z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4"/>
+              </svg>
+            </div>
+            <h3 style="font-size:1.15rem;font-weight:800;">Міцний імунітет</h3>
+            <p style="font-size:14px;color:rgba(226,241,246,0.82);margin-top:6px;">Надійний природний захист організму щодня.</p>
+          </div>
+
+          <div class="summary-glass" style="text-align:center;">
+            <div class="ico-box" style="margin:0 auto 14px;background:rgba(251,191,36,0.16);color:#fbbf24;">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+              </svg>
+            </div>
+            <h3 style="font-size:1.15rem;font-weight:800;">Енергія та фокус</h3>
+            <p style="font-size:14px;color:rgba(226,241,246,0.82);margin-top:6px;">Гарний настрій і висока працездатність.</p>
+          </div>
+
+          <div class="summary-glass" style="text-align:center;">
+            <div class="ico-box" style="margin:0 auto 14px;background:rgba(56,189,248,0.16);color:#38bdf8;">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 21C12 21 4 15.5 4 9.5A4.5 4.5 0 0112 6.8 4.5 4.5 0 0120 9.5C20 15.5 12 21 12 21z"/>
+              </svg>
+            </div>
+            <h3 style="font-size:1.15rem;font-weight:800;">Активне довголіття</h3>
+            <p style="font-size:14px;color:rgba(226,241,246,0.82);margin-top:6px;">Здорові щоденні звички на все життя.</p>
+          </div>
+        </div>
+
+        <div style="text-align:center;margin-top:36px;" class="reveal">
+          <a href="#hero" class="btn-primary">
+            Повернутися на початок
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 19V5m0 0l-6 6m6-6l6 6"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* Безпечне сховище (працює навіть у приватних WebView WeChat / iOS / HarmonyOS) */
+      var store = {
+        get: function (k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } },
+        set: function (k, v) { try { window.localStorage.setItem(k, v); } catch (e) {} }
+      };
+
+      /* =================================================================== */
+      /* 1. ТЕМА ТА СТАТУС-БАР ТЕЛЕФОНУ                                      */
+      /* =================================================================== */
+      var themeBtn = document.getElementById('themeToggle');
+      var metaTheme = document.getElementById('metaThemeColor');
+
+      function applyTheme(isDark) {
+        document.documentElement.classList.toggle('dark', isDark);
+        if (metaTheme) metaTheme.setAttribute('content', isDark ? '#06151c' : '#0b3b49');
+        store.set('vn_theme_v3', isDark ? 'dark' : 'light');
+      }
+
+      if (themeBtn) {
+        themeBtn.addEventListener('click', function () {
+          applyTheme(!document.documentElement.classList.contains('dark'));
+        });
+      }
+
+      /* =================================================================== */
+      /* 2. МОБІЛЬНИЙ ДРАВЕР З ПІДТРИМКОЮ СВАЙПУ ТА ПРОГРЕС ЧИТАННЯ          */
+      /* =================================================================== */
+      var burgerBtn = document.getElementById('burgerBtn');
+      var closeDrawerBtn = document.getElementById('closeDrawerBtn');
+      var drawer = document.getElementById('mobileDrawer');
+      var backdrop = document.getElementById('drawerBackdrop');
+      var touchStartX = 0;
+
+      function setDrawer(open) {
+        drawer.classList.toggle('open', open);
+        backdrop.classList.toggle('open', open);
+        burgerBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        document.body.style.overflow = open ? 'hidden' : '';
+      }
+
+      burgerBtn.addEventListener('click', function () { setDrawer(true); });
+      closeDrawerBtn.addEventListener('click', function () { setDrawer(false); });
+      backdrop.addEventListener('click', function () { setDrawer(false); });
+
+      drawer.querySelectorAll('.drawer-link').forEach(function (link) {
+        link.addEventListener('click', function () { setDrawer(false); });
+      });
+
+      drawer.addEventListener('touchstart', function (e) {
+        if (e.touches && e.touches.length) touchStartX = e.touches[0].clientX;
+      }, { passive: true });
+
+      drawer.addEventListener('touchend', function (e) {
+        if (e.changedTouches && e.changedTouches.length) {
+          if (e.changedTouches[0].clientX - touchStartX > 60) setDrawer(false);
+        }
+      }, { passive: true });
+
+      var progressBar = document.getElementById('readingProgress');
+      window.addEventListener('scroll', function () {
+        var docH = document.documentElement.scrollHeight - window.innerHeight;
+        var pct = docH > 0 ? Math.min(100, Math.max(0, (window.scrollY / docH) * 100)) : 0;
+        progressBar.style.width = pct + '%';
+      }, { passive: true });
+
+      /* Анімація появи блоків */
+      var reveals = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        var obs = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              obs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08 });
+        reveals.forEach(function (el) { obs.observe(el); });
+      } else {
+        reveals.forEach(function (el) { el.classList.add('visible'); });
+      }
+
+      /* =================================================================== */
+      /* 3. ІНДИКАТОРИ ВОДИ В ОРГАНІЗМІ + АКОРДЕОНИ + СИМУЛЯТОР              */
+      /* =================================================================== */
+      var organFacts = {
+        blood: '<strong style="color:var(--aqua);">Кров (~83%):</strong> вода підтримує нормальну плинність крові, завдяки чому кисень і поживні елементи швидко потрапляють до всіх органів.',
+        brain: '<strong style="color:var(--aqua);">Мозок (~75%):</strong> навіть легка нестача води сповільнює швидкість реакції, погіршує пам’ять і викликає втому.',
+        muscles: '<strong style="color:var(--aqua);">М’язи (~75%):</strong> достатня гідратація забезпечує витривалість, еластичність волокон і швидше відновлення після навантажень.',
+        body: '<strong style="color:var(--emerald);">Загалом у тілі (~65%):</strong> вода є універсальним розчинником, у якому відбуваються всі біохімічні реакції організму.'
+      };
+
+      var organFactBox = document.getElementById('organFactBox');
+      document.querySelectorAll('.gauge-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.gauge-btn').forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+          organFactBox.innerHTML = organFacts[btn.getAttribute('data-organ')];
+        });
+      });
+
+      document.querySelectorAll('.acc-trigger').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var item = btn.parentElement;
+          var wasOpen = item.classList.contains('open');
+          document.querySelectorAll('.acc-item').forEach(function (i) { i.classList.remove('open'); });
+          if (!wasOpen) item.classList.add('open');
+        });
+      });
+
+      var dehydrStates = [
+        { badge: 'Оптимальний баланс (0%)', cls: 'badge-emerald', col: 'var(--emerald)', f: 100, e: 100, t: 100, m: 100, mt: 'Відмінне', d: 'Організм повністю забезпечений водою: висока концентрація, стабільна температура тіла та бадьорість.' },
+        { badge: 'Легка спрага (-1%)', cls: 'badge-aqua', col: 'var(--aqua)', f: 90, e: 90, t: 92, m: 86, mt: 'Добре', d: 'З’являється перше відчуття спраги — час випити склянку води, не чекаючи падіння продуктивності.' },
+        { badge: 'Помітний спад (-2%)', cls: 'badge-honey', col: 'var(--honey)', f: 75, e: 76, t: 80, m: 70, mt: 'Втома', d: 'Знижується увага та короткочасна пам’ять, з’являється легка сонливість і сухість у роті.' },
+        { badge: 'Помірне зневоднення (-3%)', cls: 'badge-honey', col: 'var(--honey)', f: 60, e: 62, t: 66, m: 54, mt: 'Слабкість', d: 'Погіршується терморегуляція, частішає пульс, може з’явитися головний біль і дратівливість.' },
+        { badge: 'Виражений дефіцит (-4%)', cls: 'badge-coral', col: 'var(--coral)', f: 42, e: 45, t: 50, m: 36, mt: 'Головний біль', d: 'Суттєво падає фізична й розумова працездатність, організм працює з перевантаженням.' },
+        { badge: 'Небезпечний рівень (-5%)', cls: 'badge-coral', col: 'var(--coral)', f: 25, e: 28, t: 32, m: 20, mt: 'Критична втома', d: 'Сильне зневоднення: запаморочення, різкий занепад сил. Потрібне поступове відновлення водного балансу.' }
+      ];
+
+      var dehydrSlider = document.getElementById('dehydrSlider');
+      dehydrSlider.addEventListener('input', function () {
+        var s = dehydrStates[parseInt(dehydrSlider.value, 10)];
+        var b = document.getElementById('dehydrBadge');
+        b.className = 'badge ' + s.cls;
+        b.textContent = s.badge;
+        document.getElementById('dehydrDesc').textContent = s.d;
+        document.getElementById('valFocus').textContent = s.f + '%';
+        document.getElementById('valEnergy').textContent = s.e + '%';
+        document.getElementById('valThermo').textContent = s.t + '%';
+        document.getElementById('valMood').textContent = s.mt;
+        ['barFocus', 'barEnergy', 'barThermo', 'barMood'].forEach(function (id, idx) {
+          var el = document.getElementById(id);
+          el.style.width = [s.f, s.e, s.t, s.m][idx] + '%';
+          el.style.background = s.col;
+        });
+      });
+
+      /* =================================================================== */
+      /* 4. КАЛЬКУЛЯТОР ВОДИ ТА ПОГОДИННИЙ ГРАФІК                            */
+      /* =================================================================== */
+      var weightSlider = document.getElementById('weightSlider');
+      var weightVal = document.getElementById('weightVal');
+      var mlPerKg = 30;
+      var drunkMl = parseInt(store.get('vn_drunk_ml') || '0', 10) || 0;
+
+      function updateWaterCalc() {
+        var w = parseInt(weightSlider.value, 10);
+        weightVal.textContent = w;
+        var normMl = Math.round((w * mlPerKg) / 50) * 50;
+        var glasses = Math.max(4, Math.round(normMl / 250));
+        document.getElementById('normLiters').textContent = (normMl / 1000).toFixed(1);
+        document.getElementById('normGlasses').textContent = glasses;
+
+        var pct = Math.min(100, Math.round((drunkMl / normMl) * 100));
+        document.getElementById('waterPct').textContent = pct + '%';
+        document.getElementById('waterMlStatus').textContent = drunkMl + ' / ' + normMl + ' мл';
+        var yOffset = 172 - Math.round((pct / 100) * 124);
+        document.getElementById('bottleLevel').style.transform = 'translateY(' + yOffset + 'px)';
+
+        var slots = ['07:30', '10:00', '12:30', '15:00', '17:30', '20:00'];
+        var perSlot = Math.round(normMl / slots.length / 10) * 10;
+        var grid = document.getElementById('scheduleGrid');
+        grid.innerHTML = slots.map(function (t) {
+          return '<div class="schedule-item"><strong style="color:var(--aqua);">' + t + '</strong><div style="color:var(--text-sec);margin-top:2px;">~' + perSlot + ' мл</div></div>';
+        }).join('');
+        store.set('vn_drunk_ml', String(drunkMl));
+      }
+
+      weightSlider.addEventListener('input', updateWaterCalc);
+      document.querySelectorAll('#condGroup .seg-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('#condGroup .seg-btn').forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+          mlPerKg = parseInt(btn.getAttribute('data-ml'), 10);
+          updateWaterCalc();
+        });
+      });
+
+      document.getElementById('btnAdd250').addEventListener('click', function () { drunkMl += 250; updateWaterCalc(); });
+      document.getElementById('btnAdd500').addEventListener('click', function () { drunkMl += 500; updateWaterCalc(); });
+      document.getElementById('btnSub250').addEventListener('click', function () { drunkMl = Math.max(0, drunkMl - 250); updateWaterCalc(); });
+      document.getElementById('btnResetWater').addEventListener('click', function () { drunkMl = 0; updateWaterCalc(); });
+      updateWaterCalc();
+
+      /* =================================================================== */
+      /* 5. АНАЛІЗАТОР НАПОЇВ (7 НАПОЇВ, ОГЛЯД 1 АБО ПОРІВНЯННЯ 2)           */
+      /* =================================================================== */
+      var drinks = [
+        { id: 'water', name: 'Чиста вода', idx: 100, sugar: 0, type: 'good', color: '#0ea5e9', note: 'Еталонний напій для зволоження клітин. Нуль цукру, максимум користі щодня.' },
+        { id: 'lemon', name: 'Вода з лимоном', idx: 98, sugar: 0, type: 'good', color: '#22c55e', note: 'Освіжаючий натуральний смак із м’ятою чи лимоном без доданого цукру.' },
+        { id: 'tea', name: 'Трав’яний чай', idx: 90, sugar: 0, type: 'good', color: '#15803d', note: 'Несолодкий чай із м’яти чи ромашки чудово доповнює щоденний питний режим.' },
+        { id: 'coffee', name: 'Кава', idx: 60, sugar: 1, type: 'mid', color: '#d97706', note: 'Помірна кількість допустима для дорослих, але не замінює звичайну воду.' },
+        { id: 'juice', name: 'Пакетований сік', idx: 45, sugar: 6, type: 'limit', color: '#f97316', note: 'Містить багато вільних цукрів без клітковини. Краще з’їсти цілий фрукт.' },
+        { id: 'soda', name: 'Солодка газованка', idx: 25, sugar: 8, type: 'limit', color: '#e11d48', note: 'Надлишок цукру спричиняє різкі стрибки глюкози й лише підсилює спрагу.' },
+        { id: 'energy', name: 'Енергетик', idx: 20, sugar: 7, type: 'limit', color: '#be123c', note: 'Поєднання великої дози цукру й стимуляторів перевантажує нервову систему.' }
+      ];
+
+      function drinkSvg(color) {
+        return '<svg width="26" height="26" viewBox="0 0 32 32" fill="none"><rect x="9" y="7" width="14" height="19" rx="4" fill="' + color + '" fill-opacity="0.22" stroke="' + color + '" stroke-width="2.2"/><path d="M12 15h8v8a2 2 0 01-2 2h-4a2 2 0 01-2-2v-8z" fill="' + color + '"/></svg>';
+      }
+
+      function sugarCubesSvg(count) {
+        if (count === 0) return '<span class="badge badge-emerald">0 г цукру</span>';
+        var html = '';
+        for (var i = 0; i < count; i++) {
+          html += '<svg width="16" height="16" viewBox="0 0 18 18" aria-hidden="true"><rect x="2" y="2" width="14" height="14" rx="3" fill="var(--bg-card)" stroke="var(--coral)" stroke-width="1.6"/></svg>';
+        }
+        return html + '<span style="font-size:12px;font-weight:700;color:var(--coral);margin-left:4px;">~' + (count * 4) + ' г цукру</span>';
+      }
+
+      var compareMode = false;
+      var selectedDrinks = ['water'];
+
+      function renderDrinks() {
+        var tabs = document.getElementById('drinkTabs');
+        tabs.innerHTML = drinks.map(function (d) {
+          var act = selectedDrinks.indexOf(d.id) !== -1 ? ' active' : '';
+          return '<button type="button" class="drink-tab' + act + '" data-did="' + d.id + '">' + drinkSvg(d.color) + '<span>' + d.name + '</span></button>';
+        }).join('');
+
+        tabs.querySelectorAll('.drink-tab').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var id = btn.getAttribute('data-did');
+            if (!compareMode) {
+              selectedDrinks = [id];
+            } else {
+              if (selectedDrinks.indexOf(id) !== -1 && selectedDrinks.length > 1) {
+                selectedDrinks = selectedDrinks.filter(function (x) { return x !== id; });
+              } else if (selectedDrinks.indexOf(id) === -1) {
+                selectedDrinks = selectedDrinks.length >= 2 ? [selectedDrinks[1], id] : selectedDrinks.concat(id);
+              }
+            }
+            renderDrinks();
+          });
+        });
+
+        var display = document.getElementById('drinkDisplay');
+        display.style.gridTemplateColumns = compareMode ? '' : '1fr';
+        display.innerHTML = selectedDrinks.map(function (id) {
+          var d = drinks.filter(function (x) { return x.id === id; })[0];
+          var badgeCls = d.type === 'good' ? 'badge-emerald' : (d.type === 'mid' ? 'badge-honey' : 'badge-coral');
+          var badgeTxt = d.type === 'good' ? 'Найкращий вибір' : (d.type === 'mid' ? 'Помірно' : 'Варто обмежувати');
+          return '<div class="card-soft" style="padding:18px;">' +
+            '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">' +
+            '<div style="display:flex;align-items:center;gap:10px;">' + drinkSvg(d.color) + '<strong style="font-size:16px;">' + d.name + '</strong></div>' +
+            '<span class="badge ' + badgeCls + '">' + badgeTxt + '</span></div>' +
+            '<div style="margin-top:12px;display:flex;justify-content:space-between;font-size:13px;font-weight:700;"><span style="color:var(--text-sec);">Індекс гідратації</span><span>' + d.idx + '%</span></div>' +
+            '<div class="bar-track"><div class="bar-fill" style="width:' + d.idx + '%;background:' + d.color + ';"></div></div>' +
+            '<div style="margin-top:12px;font-size:12px;font-weight:700;color:var(--text-sec);">Кубики цукру (на 250–330 мл):</div>' +
+            '<div class="sugar-row">' + sugarCubesSvg(d.sugar) + '</div>' +
+            '<p style="font-size:13.5px;color:var(--text-sec);margin-top:10px;">' + d.note + '</p></div>';
+        }).join('');
+      }
+
+      document.getElementById('drinkModeOne').addEventListener('click', function () {
+        compareMode = false;
+        selectedDrinks = [selectedDrinks[0] || 'water'];
+        document.getElementById('drinkModeOne').classList.add('active');
+        document.getElementById('drinkModeTwo').classList.remove('active');
+        document.getElementById('drinkCompareHint').style.display = 'none';
+        renderDrinks();
+      });
+
+      document.getElementById('drinkModeTwo').addEventListener('click', function () {
+        compareMode = true;
+        if (selectedDrinks.length < 2) selectedDrinks = [selectedDrinks[0] || 'water', 'soda'];
+        document.getElementById('drinkModeTwo').classList.add('active');
+        document.getElementById('drinkModeOne').classList.remove('active');
+        document.getElementById('drinkCompareHint').style.display = 'block';
+        renderDrinks();
+      });
+      renderDrinks();
+
+      /* =================================================================== */
+      /* 6. НУТРІЄНТИ ТА РОЗУМНА ЗАМІНА ПЕРЕКУСУ                             */
+      /* =================================================================== */
+      var foods = {
+        fish: { n: 'Риба', r: 'Білки + Омега-3', t: 'Легкозасвоюваний білок та корисні жирні кислоти для серця, судин і концентрації.', tm: 'Обід або легка вечеря', p: 85, c: 10, f: 55 },
+        meat: { n: 'Нежирне м’ясо', r: 'Білок і залізо', t: 'Птиця та телятина забезпечують незамінні амінокислоти для м’язів та імунітету.', tm: 'Обід із порцією овочів', p: 90, c: 5, f: 30 },
+        eggs: { n: 'Яйця', r: 'Еталонний білок', t: 'Містять холін для пам’яті, вітамін D та ідеально збалансовані амінокислоти.', tm: 'Сніданок для тривалої ситості', p: 80, c: 10, f: 45 },
+        beans: { n: 'Бобові', r: 'Рослинний білок + клітковина', t: 'Квасоля, сочевиця та нут дарують ситість і підтримують здорове травлення.', tm: 'Обід або ситний салат', p: 75, c: 65, f: 15 },
+        dairy: { n: 'Кисломолочні', r: 'Білок, кальцій, пробіотики', t: 'Йогурт без цукру, кефір і сир зміцнюють кістки й підтримують мікрофлору.', tm: 'Сніданок або перекус', p: 70, c: 25, f: 30 },
+        buckwheat: { n: 'Гречка', r: 'Повільна енергія + магній', t: 'Забезпечує стабільну працездатність без різких коливань цукру в крові.', tm: 'Сніданок або обід', p: 30, c: 85, f: 15 },
+        oats: { n: 'Вівсянка', r: 'Бета-глюкани + клітковина', t: 'Цільнозернова вівсянка м’яко заряджає енергією зранку та підтримує серце.', tm: 'Ідеально на сніданок', p: 28, c: 82, f: 20 },
+        veg: { n: 'Овочі', r: 'Вітаміни та клітковина', t: 'Низькокалорійне джерело антиоксидантів, природної води й харчових волокон.', tm: 'У кожному прийомі їжі', p: 15, c: 60, f: 5 },
+        bread: { n: 'Цільнозерновий хліб', r: 'Вітаміни групи B', t: 'Зберігає оболонку зерна, тому насичує значно краще за білу випічку.', tm: 'Сніданок або обід', p: 25, c: 80, f: 15 },
+        nuts: { n: 'Горіхи', r: 'Ненасичені жири + вітамін E', t: 'Живлять мозок, покращують пам’ять і швидко втамовують голод.', tm: 'Перекус (жменя)', p: 35, c: 20, f: 85 },
+        seeds: { n: 'Насіння', r: 'Омега-3, цинк і магній', t: 'Льон, чіа та гарбузове насіння підтримують імунітет і нервову систему.', tm: 'Додаток до каш і салатів', p: 35, c: 25, f: 80 },
+        avocado: { n: 'Авокадо', r: 'Мононенасичені жири + калій', t: 'Допомагає засвоювати жиророзчинні вітаміни з овочів і підтримує серце.', tm: 'Сніданок або салат', p: 12, c: 20, f: 85 },
+        olive: { n: 'Оливкова олія', r: 'Антиоксиданти', t: 'Олія холодного віджиму захищає клітини та покращує засвоєння зелені.', tm: 'Заправка для салатів', p: 0, c: 0, f: 95 }
+      };
+
+      document.querySelectorAll('.food-chip').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          document.querySelectorAll('.food-chip').forEach(function (c) { c.classList.remove('active'); });
+          chip.classList.add('active');
+          var f = foods[chip.getAttribute('data-food')];
+          document.getElementById('foodName').textContent = f.n;
+          document.getElementById('foodRole').textContent = f.r;
+          document.getElementById('foodTip').textContent = f.t;
+          document.getElementById('foodTime').textContent = 'Найкращий час: ' + f.tm;
+          document.getElementById('foodBarP').style.width = f.p + '%';
+          document.getElementById('foodBarC').style.width = f.c + '%';
+          document.getElementById('foodBarF').style.width = f.f + '%';
+        });
+      });
+
+      var snacks = [
+        { bt: 'Солодкий батончик', bd: 'Різкий стрибок глюкози на 30 хв, а потім швидкий спад сил і повернення голоду.', gt: 'Яблуко + жменя горіхів + вода', gd: 'Клітковина та корисні жири забезпечують рівну енергію на 2,5–3 години без втоми.', cb: 'M30 95 C 70 15, 110 18, 150 92 C 195 132, 260 124, 340 122', cg: 'M30 95 C 90 50, 175 44, 250 52 C 295 57, 320 66, 340 72' },
+        { bt: 'Солодка булочка', bd: 'Швидкі вуглеводи без білка й клітковини швидко викликають сонливість.', gt: 'Цільнозерновий тост + сир + огірок', gd: 'Поєднання білка й повільних вуглеводів стабільно підтримує концентрацію.', cb: 'M30 95 C 75 22, 120 28, 165 98 C 210 128, 270 122, 340 120', cg: 'M30 95 C 88 54, 170 46, 255 50 C 298 54, 322 62, 340 68' },
+        { bt: 'Солоні чіпси', bd: 'Надлишок солі та трансжирів затримує рідину й посилює втому.', gt: 'Натуральний йогурт + ягоди + насіння', gd: 'Легкий білок, пробіотики й антиоксиданти дарують бадьорість без важкості.', cb: 'M30 95 C 80 42, 130 58, 185 110 C 235 128, 285 126, 340 124', cg: 'M30 95 C 92 48, 180 42, 260 48 C 300 52, 322 60, 340 64' }
+      ];
+
+      document.querySelectorAll('#snackGroup .seg-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('#snackGroup .seg-btn').forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+          var s = snacks[parseInt(btn.getAttribute('data-snack'), 10)];
+          document.getElementById('snackBadTitle').textContent = s.bt;
+          document.getElementById('snackBadDesc').textContent = s.bd;
+          document.getElementById('snackGoodTitle').textContent = s.gt;
+          document.getElementById('snackGoodDesc').textContent = s.gd;
+          document.getElementById('curveBad').setAttribute('d', s.cb);
+          document.getElementById('curveGood').setAttribute('d', s.cg);
+        });
+      });
+
+      /* =================================================================== */
+      /* 7. ЗДОРОВА ТАРІЛКА ТА КОНСТРУКТОР                                   */
+      /* =================================================================== */
+      var plateTabInfo = document.getElementById('plateTabInfo');
+      var plateTabBuild = document.getElementById('plateTabBuild');
+      var plateInfoPanel = document.getElementById('plateInfoPanel');
+      var plateBuildPanel = document.getElementById('plateBuildPanel');
+
+      plateTabInfo.addEventListener('click', function () {
+        plateTabInfo.classList.add('active');
+        plateTabBuild.classList.remove('active');
+        plateInfoPanel.style.display = 'flex';
+        plateBuildPanel.style.display = 'none';
+      });
+
+      plateTabBuild.addEventListener('click', function () {
+        plateTabBuild.classList.add('active');
+        plateTabInfo.classList.remove('active');
+        plateInfoPanel.style.display = 'none';
+        plateBuildPanel.style.display = 'block';
+      });
+
+      function highlightSector(sec) {
+        document.querySelectorAll('.plate-sector').forEach(function (el) {
+          el.classList.toggle('active', el.getAttribute('data-sector') === sec);
+        });
+        document.querySelectorAll('.plate-info-card').forEach(function (el) {
+          el.classList.toggle('active', el.getAttribute('data-sector-card') === sec);
+        });
+      }
+
+      document.querySelectorAll('.plate-sector').forEach(function (el) {
+        el.addEventListener('click', function () { highlightSector(el.getAttribute('data-sector')); });
+      });
+      document.querySelectorAll('.plate-info-card').forEach(function (el) {
+        el.addEventListener('click', function () { highlightSector(el.getAttribute('data-sector-card')); });
+      });
+
+      var built = { veg: '', protein: '', carbs: '', drink: '', drinkGood: true };
+
+      function updateBuilderUI() {
+        document.getElementById('plateTxtVeg').textContent = built.veg;
+        document.getElementById('plateTxtProt').textContent = built.protein;
+        document.getElementById('plateTxtCarb').textContent = built.carbs;
+        document.getElementById('plateTxtDrink').textContent = built.drink || 'ВОДА';
+
+        var score = 0;
+        if (built.veg) score += 35;
+        if (built.protein) score += 25;
+        if (built.carbs) score += 25;
+        if (built.drink) score += built.drinkGood ? 15 : 0;
+
+        document.getElementById('buildScore').textContent = score + '%';
+        var fb = document.getElementById('buildFeedback');
+        if (score === 100) {
+          fb.textContent = 'Ідеальний баланс 100%! Тарілка містить усі необхідні групи продуктів і корисний напій.';
+        } else if (built.drink && !built.drinkGood) {
+          fb.textContent = 'Гарний набір продуктів, але краще замінити солодку газованку на чисту воду або трав’яний чай.';
+        } else if (score > 0) {
+          fb.textContent = 'Хороший початок! Додай решту секторів, щоб досягти 100% збалансованості.';
+        } else {
+          fb.textContent = 'Обери продукти або натисни готовий пресет (Сніданок, Обід, Вечеря).';
+        }
+
+        document.querySelectorAll('.builder-opt').forEach(function (b) {
+          var cat = b.getAttribute('data-cat');
+          var val = b.getAttribute('data-val');
+          b.classList.toggle('active', built[cat] === val);
+        });
+      }
+
+      document.querySelectorAll('.builder-opt').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var cat = btn.getAttribute('data-cat');
+          var val = btn.getAttribute('data-val');
+          built[cat] = val;
+          if (cat === 'drink') built.drinkGood = btn.getAttribute('data-good') === '1';
+          updateBuilderUI();
+        });
+      });
+
+      var presets = {
+        breakfast: { veg: 'Ягоди та огірок', protein: 'Омлет / яйця', carbs: 'Вівсянка / кіноа', drink: 'ВОДА', drinkGood: true },
+        lunch: { veg: 'Салат із зеленню', protein: 'Запечена риба', carbs: 'Гречка', drink: 'ВОДА', drinkGood: true },
+        dinner: { veg: 'Броколі й перець', protein: 'Сочевиця / філе', carbs: 'Цільнозерн. хліб', drink: 'ЧАЙ', drinkGood: true }
+      };
+
+      document.querySelectorAll('.preset-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var p = presets[btn.getAttribute('data-preset')];
+          built = { veg: p.veg, protein: p.protein, carbs: p.carbs, drink: p.drink, drinkGood: p.drinkGood };
+          updateBuilderUI();
+        });
+      });
+
+      document.getElementById('clearBuildBtn').addEventListener('click', function () {
+        built = { veg: '', protein: '', carbs: '', drink: '', drinkGood: true };
+        updateBuilderUI();
+      });
+
+      /* =================================================================== */
+      /* 8. РИТМ ЗДОРОВОГО ДНЯ                                               */
+      /* =================================================================== */
+      var dayPlan = [
+        { f: 'Повноцінний сніданок: цільнозернова вівсянка або яйця, порція овочів чи ягід та корисні жири.', w: 'Випий 1 склянку (250 мл) чистої води кімнатної температури одразу після пробудження.' },
+        { f: 'Збалансований обід за правилом тарілки: 50% овочів, 25% білка (риба/птиця/бобові) та 25% складних вуглеводів.', w: 'Підтримуй водний баланс невеликими ковтками до та між прийомами їжі.' },
+        { f: 'Легкий корисний перекус: фрукт із жменею горіхів або натуральний йогурт без доданого цукру.', w: 'Склянка води або несолодкого трав’яного чаю допоможе зберегти фокус у другій половині дня.' },
+        { f: 'Помірна вечеря за 2–3 години до сну: запечені чи свіжі овочі з легким білком (риба, сир, бобові).', w: 'Поступово зменшуй об’єм рідини ближче до вечора, щоб не порушувати якість сну.' },
+        { f: 'Без важких перекусів і солодощів — дай травній системі спокійно відновитися вночі.', w: 'Якщо є легка спрага, достатньо кількох ковтків чистої води кімнатної температури.' }
+      ];
+
+      document.querySelectorAll('.time-tab').forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          document.querySelectorAll('.time-tab').forEach(function (t) { t.classList.remove('active'); });
+          tab.classList.add('active');
+          var item = dayPlan[parseInt(tab.getAttribute('data-time'), 10)];
+          document.getElementById('dayFood').textContent = item.f;
+          document.getElementById('dayWater').textContent = item.w;
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
